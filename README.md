@@ -109,3 +109,20 @@ try {
 | 短消息 | 对空的 .lia-snackbar[role=status] 调用 showSnackbar(element, text, duration)，默认 3500 ms。 |
 
 菜单和提示使用浏览器原生 Popover API。控件模块不保存偏好，也不会引入运行时依赖。
+
+## 图片查看器
+
+来自 ggame 的 `docs/js/image-viewer.js`、`image-align.js`、`lightbox-footnotes.js` 和 `docs/css/images.css`。在页面根元素设置 `lia-design`，并加载基础样式和动效。每次换页前调用返回的清理函数，新正文插入后重新挂载。
+
+```js
+import "@gledos/lia-design/viewer.css";
+import { installImageViewer } from "@gledos/lia-design/viewer";
+const dispose = installImageViewer(document.querySelector("article .lia-prose"));
+// 在宿主卸载正文时调用 dispose()
+```
+
+- 只传入正文容器，避开目录与封面。普通图片和指向原图的链接会加入浏览顺序。带其他链接的图片、显式高度不超过 20 的行内图标和 `.off-glb` 保持原用途。可用 `data-no-viewer` 跳过整块内容。
+- SVG、像素画、原图最长边不超过 256px 或最短边不超过 64px 的位图保留直角。像素画使用 `image-rendering: pixelated`。透明标志可指定 `data-logo-bg="light"` 或 `"dark"`。来源脚注使用 `data-footnote` 关联当前正文的脚注标识。
+- 有不同列标题的表格，同一行的单图单元格组成对照组。按需加载 ggame 托管的 img-comparison-slider 8.0.7。若加载失败可切换对照图。对齐计算由同源 Worker 执行。
+- 设备支持 WebGL2 时可在本机增强低分辨率图片。WebSR 代码与权重按需加载，MIT 许可在 `viewer/websr-webgl-0.1.0.js` 文件开头。分发静态导出物时保持 `viewer.js`、`viewer.css` 和 `viewer/` 相邻。
+- ggame 回接时保留构建期的图片尺寸、对照表、JPEG XL 解码和原图链接，停用旧查看器的事件绑定。新模块接管灯箱的脚注、手势和焦点。一个页面只挂载一个查看器。

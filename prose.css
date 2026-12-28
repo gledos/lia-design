@@ -291,8 +291,8 @@
     background: var(--lia-outline-variant);
 }
 
-.lia-design .lia-prose :is(a.glightbox,.post-image-zoom) > img { border-radius: var(--lia-radius-block); }
-.lia-design .lia-prose :is(a.glightbox,.post-image-zoom) > :is(img[src$=".svg"], img[src*=".svg#"], img.gg-alpha) { border-radius: 0; }
+.lia-design .lia-prose a.glightbox > img { border-radius: var(--lia-radius-block); }
+.lia-design .lia-prose a.glightbox > :is(img[src$=".svg"], img[src*=".svg#"], img.gg-alpha) { border-radius: 0; }
 
 /* ggame/tasks.css */
 .lia-design .lia-prose .task-list-item > input[type=checkbox] {

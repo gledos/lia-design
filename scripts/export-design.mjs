@@ -9,3 +9,5 @@ for (const [name, contents] of Object.entries(assets)) {
 console.log("已导出 " + target);
 
 await cp("ggame", "dist/ggame", { recursive: true });
+await cp("viewer", target + "/viewer", { recursive: true });
+for (const file of ["viewer.js", "viewer.css"]) await cp(file, target + "/" + file);

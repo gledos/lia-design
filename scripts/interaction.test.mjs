@@ -291,3 +291,45 @@ test("站内搜索支持组合输入、键盘选项、回车跳转与焦点恢�
   assert.equal(await page.locator("#demo-finder .i").count(), 1);
   assert(await page.locator("#demo-finder .n").evaluate(el => el.clientWidth === 320 && el.scrollWidth === 320));
 });
+
+test("图片查看器保持像素图和 SVG 直角，键盘翻页、来源脚注与卸载", async t => {
+  const { readFile } = await import("node:fs/promises");
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 800 } });
+  page.setDefaultTimeout(4000);
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.setContent(`<html class="lia-design"><article class="lia-prose">
+    <img alt="badge" style="image-rendering:pixelated" data-footnote="ref">
+    <img alt="logo" data-logo-bg="light" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600'/%3E%3C/svg%3E">
+    <a href="#source"><img alt="link" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>
+    <div class="footnote"><ol><li id="fn:ref">来源</li></ol></div></article></html>`);
+  await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 88;
+    canvas.height = 31;
+    document.querySelector("img").src = canvas.toDataURL();
+  });
+  const { assets } = await import("./design-assets.mjs");
+  await page.addStyleTag({ content: assets["lia-design.css"] });
+  await page.addStyleTag({ path: "viewer.css" });
+  const code = await readFile("viewer.js", "utf8");
+  await page.addScriptTag({ type: "module", content: code + '\nwindow.disposeViewer = installImageViewer(document.querySelector("article"));' });
+  const links = page.locator("a.glightbox");
+  await links.first().click();
+  assert.equal(await links.count(), 2);
+  assert.equal(await page.locator("#ggv .cap a").getAttribute("href"), "#fn:ref");
+  const size = await page.locator("#ggv figure img").boundingBox();
+  assert.equal(size.width % 88, 0);
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.locator("#ggv.plate .name small").textContent(), "2 / 2");
+  assert(await page.locator("a.glightbox img, #ggv figure img").evaluateAll(images =>
+    images.every(image => getComputedStyle(image).borderRadius === "0px")));
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("#ggv", { state: "hidden" });
+  await page.waitForSelector("a.glightbox:focus");
+  await page.evaluate(() => window.disposeViewer());
+  assert.equal(await page.locator("#ggv").count(), 0);
+  assert.deepEqual(errors, []);
+});

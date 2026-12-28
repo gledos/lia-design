@@ -73,7 +73,6 @@ function adapt(source, kind) {
       .replaceAll(".md-typeset__", ".lia-table-")
       .replace(/\.footnote(?!-)/g, ":is(.footnote,.footnotes)")
       .replaceAll(".footnote-backref", ":is(.footnote-backref,[data-footnote-backref])")
-      .replace("a.glightbox", ":is(a.glightbox,.post-image-zoom)")
       .replace("//ggame.gledos.science", "//gledos.science"));
     // Bare Markdown tables have no scrolling parent.
     if (rule.selector === scope + " table:not([class])") {
