@@ -1,0 +1,39 @@
+/* -------------------- 面包屑导航（overrides/partials/path.html） --------------------
+   每一级是一个带图标的胶囊形文字按钮，悬停时出现底色；当前页是普通文字。 */
+
+/* 一行放不下时整级换到下一行，每一级的名称不拆行；当前页标题只占这一行剩下的宽度，放不下就省略 */
+.md-path { overflow: visible; }
+.md-path__list { flex-wrap: wrap; gap: .1rem; }
+.md-path__item { min-width: 0; max-width: 100%; white-space: nowrap; }
+.md-path__item:not(:first-child)::before { flex: none; }
+.md-path__item:has([aria-current=page]) { flex: 1 1 4.5rem; }
+.md-path__link { min-width: 0; }
+.md-path__link .gg-nav-icon { flex: none; }
+.md-path__link [itemprop=name] { overflow: hidden; text-overflow: ellipsis; }
+
+.md-path__link {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    height: var(--gg-chip-h);
+    padding: 0 .6rem 0 .45rem;
+    border-radius: calc(var(--gg-chip-h) / 2);
+    color: var(--gg-on-surface-variant);
+    font-weight: var(--gg-weight-label);
+    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast);
+}
+
+.md-path__link:is(:hover, :focus-visible) {
+    background: var(--gg-state-hover);
+    color: var(--gg-on-surface);
+}
+
+.md-path__link .gg-nav-icon {
+    width: .85rem;
+    height: .85rem;
+    opacity: 1;
+    color: var(--gg-crumb, var(--gg-primary));
+}
+
+.md-path__item:not(:first-child)::before { background-color: var(--gg-outline); }
+.md-path__item [aria-current=page] { padding: 0 .3rem; color: var(--gg-on-surface); font-weight: var(--gg-weight-label); }

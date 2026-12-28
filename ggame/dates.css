@@ -1,0 +1,27 @@
+/* -------------------- 页底的创建、更新时间（overrides/partials/content.html） --------------------
+   两个带图标的小标签；下面一行小字说明更新时间是手动写的。 */
+
+/* 不能点，所以不画边框、不用主色：只是浅色的图标和文字 */
+.md-typeset .gg-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1.2rem;
+    margin-top: var(--gg-space-section);
+}
+
+.md-typeset .gg-date {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: var(--md-default-fg-color--light);
+    font-size: var(--gg-font-label-m);
+}
+
+.md-typeset .gg-date svg { width: .9rem; height: .9rem; fill: currentcolor; }
+.md-typeset .gg-date time { font-variant-numeric: tabular-nums; }
+
+.md-typeset .gg-dates__note {
+    margin: .5rem 0 0;
+    font-size: var(--gg-font-label-s);
+    color: var(--md-default-fg-color--light);
+}

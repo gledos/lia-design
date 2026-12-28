@@ -1,0 +1,72 @@
+/* -------------------- 标签（.gg-tag-chip） --------------------
+   全站的标签都用这一种：条目标题下（overrides/partials/tags.html）、标签页的筛选标签（scripts/tags_page.py）、
+   板块清单每一行里（extensions/category_listing.py）。MD3 的带边框小标签：小圆角、浅色边框，前面一个浅色的 #，
+   悬停时出现底色。板块清单里空间小，用紧凑尺寸 .gg-tag-chip--dense。 */
+.md-typeset .gg-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    height: var(--gg-chip-h);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 .6rem 0 .45rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-s);
+    --gg-fill: var(--md-default-bg-color);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface);
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: border-radius var(--gg-motion-shape), background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-tag-chip::before {
+    content: "#";
+    margin-right: .12em;
+    color: color-mix(in srgb, currentcolor 75%, transparent);  /* 跟着文字变色，比文字浅一点 */
+    font-weight: 400;
+}
+
+.md-typeset :is(a.gg-tag-chip, button.gg-tag-chip, .gg-chip):is(:hover, :focus-visible) {
+    background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill));
+    color: var(--gg-on-surface);
+}
+
+.md-typeset .gg-tag-chip--dense {
+    height: 1.3rem;
+    padding: 0 .45rem 0 .35rem;
+    font-size: var(--gg-font-label-m);
+}
+
+/* 标签页的筛选标签：选中后换底色并变成胶囊形（不加勾，免得把后面的标签挤走） */
+.md-typeset .gg-filter-chip[aria-pressed=true] {
+    border-color: transparent;
+    border-radius: calc(var(--gg-chip-h) / 2);
+    --gg-fill: var(--gg-secondary-container);
+    color: var(--gg-on-secondary-container);
+}
+
+/* 带图标的标签（MD3 assist chip，首页的联系方式）：和 .gg-tag-chip 同高、同边框、同底色，前面是图标而不是 # */
+.md-typeset .gg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    height: var(--gg-chip-h);
+    box-sizing: border-box;
+    padding: 0 .7rem 0 .5rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-s);
+    --gg-fill: var(--md-default-bg-color);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface);
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-chip .twemoji { color: var(--gg-primary); }

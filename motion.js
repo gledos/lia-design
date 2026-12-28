@@ -49,7 +49,7 @@ export function installMotion(root) {
 
   function control(target) {
     const host = target.closest("a[href],button");
-    if (!host?.matches(".lia-btn,.lia-icon-btn,.lia-group > button,.lia-chip,.lia-row,.lia-card") ||
+    if (!host?.matches(".lia-btn,.lia-icon-btn,.lia-group > button,.lia-chip,.lia-row,.lia-card,.lia-tag-chip,.lia-assist-chip,.lia-social__link,.lia-path__link,.lia-top") ||
         host.closest(".lia-design") !== root || host.matches(":disabled,[aria-disabled=true]")) return;
     return host;
   }

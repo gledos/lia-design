@@ -189,3 +189,46 @@ test("ggame 正文在两种脚注结构和相邻式选项卡下可用", async t 
       getComputedStyle(el, "::after").content.includes("lower-alpha")));
   }
 });
+
+test("文章导航与标签保留原生尺寸、波纹和减少动效设置", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  const sample = page.locator("#page-example");
+  const chip = sample.locator(".lia-tag-chip").first();
+  assert.equal(await chip.evaluate(el => getComputedStyle(el).height), "32px");
+  assert.equal(await sample.locator(".lia-footer-meta__inner").evaluate(el => getComputedStyle(el).borderRadius), "28px");
+  assert.equal(await sample.locator(".lia-copyright a").evaluate(el => getComputedStyle(el).color),
+    await sample.evaluate(el => getComputedStyle(el).colorScheme === "dark" ? "rgb(168, 200, 255)" : "rgb(47, 90, 150)"));
+  await chip.hover();
+  await page.mouse.down();
+  await chip.locator(".lia-ripple").waitFor({ state: "attached" });
+  await page.mouse.up();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await chip.evaluate(el => getComputedStyle(el).transitionDuration), "0s");
+});
+
+test("回顶使用 ggame 的滚动曲线，减少动效时立即完成", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  await page.evaluate(() => {
+    const button = document.createElement("button");
+    button.className = "lia-top";
+    button.textContent = "回到顶部";
+    document.body.append(button);
+    window.scrollTo(0, 800);
+  });
+  await page.locator(".lia-top").click();
+  await page.waitForFunction(() => scrollY === 0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await page.evaluate(() => {
+    window.scrollTo(0, 800);
+    document.querySelector(".lia-top").click();
+    return scrollY;
+  }), 0);
+});

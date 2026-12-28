@@ -6,6 +6,7 @@ const template = await read("./design-preview.html");
 const slots = {
   ...JSON.parse(await read("./fixtures.json")),
   css: assets["lia-design.css"],
+  backtop: assets["back-top.js"],
   motion: assets["motion.js"], filters: assets["filters.js"], controls: assets["controls.js"]
 };
 const output = template.replace(/<!-- (\w+) -->/g, (_, key) => {

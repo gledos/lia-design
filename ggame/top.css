@@ -1,0 +1,29 @@
+/* -------------------- 回到顶部 --------------------
+   MD3 的扩展悬浮按钮：浅色底、圆角方形、阴影。 */
+
+.md-top {
+    border-radius: 1rem;
+    --gg-fill: var(--gg-secondary-container);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    box-shadow: var(--gg-elevation-3);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.md-top:is(:hover, :focus) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); color: var(--gg-on-secondary-container); box-shadow: var(--gg-elevation-4); }
+
+/* 主题给 hidden 设了零时长。保留它的水平居中，退出时轻轻下沉。 */
+@media (prefers-reduced-motion: no-preference) {
+    .md-top {
+        transition: opacity .18s ease-out, transform .34s var(--gg-ease-spatial),
+                    background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast);
+    }
+    .md-top[hidden] {
+        transform: translate(-50%, .7rem) scale(.9);
+        transition: opacity .16s ease-in, transform .2s cubic-bezier(.3, 0, .8, .15);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .md-top, .md-top[hidden] { transition: none; }
+}

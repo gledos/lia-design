@@ -17,7 +17,7 @@ export function installFilters(root, onChange) {
     if (label) label.textContent = query || input.placeholder;
     for (const group of root.querySelectorAll(".lia-chips")) {
       const all = group.querySelector("[data-all]");
-      all?.setAttribute("aria-pressed", String(!group.querySelector(".lia-chip:not([data-all])[aria-pressed=true]")));
+      all?.setAttribute("aria-pressed", String(!group.querySelector(":is(.lia-chip,.lia-filter-chip):not([data-all])[aria-pressed=true]")));
     }
   }
 
@@ -28,11 +28,11 @@ export function installFilters(root, onChange) {
   }
 
   root.addEventListener("click", event => {
-    const chip = event.target.closest("button.lia-chip");
+    const chip = event.target.closest("button:is(.lia-chip,.lia-filter-chip)");
     const group = chip?.closest(".lia-chips");
     if (!group || chip.matches(":disabled,[aria-disabled=true]")) return;
     if (chip.hasAttribute("data-all") || group.hasAttribute("data-single")) {
-      for (const item of group.querySelectorAll(".lia-chip")) item.setAttribute("aria-pressed", String(item === chip));
+      for (const item of group.querySelectorAll(":is(.lia-chip,.lia-filter-chip)")) item.setAttribute("aria-pressed", String(item === chip));
     } else {
       chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true"));
     }
@@ -84,7 +84,7 @@ export function installFilters(root, onChange) {
   return {
     reset() {
       if (input) input.value = "";
-      for (const chip of root.querySelectorAll(".lia-chips .lia-chip")) chip.setAttribute("aria-pressed", "false");
+      for (const chip of root.querySelectorAll(".lia-chips :is(.lia-chip,.lia-filter-chip)")) chip.setAttribute("aria-pressed", "false");
       update("");
     },
     dispose() {

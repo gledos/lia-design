@@ -2,6 +2,14 @@
 
 第二阶段基于 ggame 的 `fa3ec611afd29553be745c6f5c95e1308ac2de74`。共享样式和交互在本仓库维护。博客锁定 GitHub 提交，ggame 的正文通过本地副本接入，其余组件仍由站点维护。
 
+## 第七阶段的页面组件
+
+原生文件与正文规则一起保存在 ggame/。tags、heading、path、dates、top、footer 对应标签、标题布局、面包屑、日期、回顶按钮和页脚。构建时从这六组生成 page.css，scripts/page-base.css 只补充没有 Zensical 时缺少的默认布局。npm test 会检查两份生成文件与十四组源文件的对应关系。
+
+Wiki 将 dist/ggame/*.css 复制到 vendor/lia-design/，另将 dist/ggame/back-top.js 复制到 docs/js/back-top.js，保持加载地址不变。CSS 的对应标记仍在 docs/css/md3.css。同步后确认正文、文章导航、标签页、页脚和回顶。回退时同步回退脚本、样式与标记。
+
+博客直接导入 @gledos/lia-design 和 @gledos/lia-design/back-top。标签文本放在 .lia-tag-chip 的 span 内，紧凑版追加 .lia-tag-chip--dense，筛选按钮追加 .lia-filter-chip 并使用 aria-pressed。标题 .lia-heading 与 .lia-tags 紧邻。面包屑、日期与页脚按预览页的结构编写。回顶按钮使用 .lia-top，初始化后移除 hidden，宿主用 inert 控制显隐。Wiki 仍使用主题原生按钮。两站共享 320 毫秒回顶动画和中断处理。
+
 ## 第六阶段的正文同步
 
 以 ggame 的 docs/css/md3.css 为准，八组原生规则保存在 ggame/。只在这里改共用样式。运行 npm run build 和 npm test，再运行 npm run test:browser。脚本将原生文件复制到 dist/ggame/，同时将选择器、色彩和尺寸映射到博客的 prose.css。提交生成文件，测试会检查它是否过期。scripts/prose-base.css 补充无 Zensical 主题时需要的布局、图标与 PyMdown 相邻选项卡。
@@ -35,7 +43,7 @@ diff -u tokens.css dist/tokens.next.css
 
 ## 让 ggame 分步接入其余组件
 
-1. 在本仓库运行 `npm run build`。把 dist/lia-design/ 下的五个文件作为同一版本保存在 ggame 的静态资源目录，记录来源版本。用本地文件加载，不需要让 Zensical 通过 npm 构建。首次只在组件示例区域启用。
+1. 在本仓库运行 `npm run build`。把 dist/lia-design/ 下的静态文件作为同一版本保存在 ggame 的静态资源目录，记录来源版本。用本地文件加载，不需要让 Zensical 通过 npm 构建。首次只在组件示例区域启用。
 2. 为示例容器添加 `lia-design`。ggame 默认根字号为 20px，将 `--lia-unit` 设为 `1rem`。将主题和减少动效设置同步到容器。下面的例子适用于主题属性在外层的情况。
 3. 先迁移没有脚本的组件。连接按钮沿用原生 aria 状态。替换一个组件后删除它旧的样式和水波纹绑定，避免两次触发。保留旧版样式包便于回退。
 4. ggame 使用 alternate_style=true，选项卡标签与正文分开。保留 Zensical 的切换逻辑，单独为 .tabbed-labels 适配视觉。博客采用相邻的 input、label、面板结构。不能用第几个子元素推测另一站的标签关系。

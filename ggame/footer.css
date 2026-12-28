@@ -1,0 +1,57 @@
+/* -------------------- 页脚 -------------------- */
+
+/* 不再是贴着窗口底边的一整条灰底：内容放进一张和正文卡片同样圆角的面板，四周留出页面底色。
+   社交链接做成和首页一样的图标按钮（浅色圆底，悬停加深，按下有水波纹），一看就能点。 */
+/* 外层仍要不透明、排在上层：左边的导航栏（sticky）滚到底时会伸到页脚这里，要被页脚挡住 */
+.md-footer {
+    position: relative;
+    z-index: 1;
+    border-top: 0;
+    background: var(--md-default-bg-color);
+}
+
+.md-footer-meta { background: none; }
+
+.md-footer-meta__inner {
+    align-items: center;
+    gap: .4rem 1.2rem;
+    margin: 0 auto .8rem;
+    padding: .8rem 1rem;
+    border-radius: var(--gg-radius-xl);
+    background-color: var(--gg-surface-container-low);
+}
+
+@media screen and (max-width: 76.234375em) {
+    .md-footer-meta__inner { margin-inline: .6rem; }
+}
+
+/* 版权说明：说明小字（12px），颜色和脚注文字一样浅（主题的 __highlight 把它加深了）；链接用正文的链接色 */
+.md-footer .md-copyright {
+    margin: 0;
+    padding: 0;
+    font-size: var(--gg-font-label-m);
+    line-height: 1.8;
+}
+
+.md-footer .md-copyright,
+.md-footer .md-copyright__highlight { color: var(--gg-on-surface-variant); }
+
+.md-footer-meta.md-typeset .md-copyright a { color: var(--gg-link); }
+
+.md-footer .md-social { gap: .4rem; margin: 0; padding: 0; }
+
+.md-footer .md-social__link {
+    display: inline-grid;
+    place-items: center;
+    width: var(--gg-btn-s);
+    height: var(--gg-btn-s);
+    border-radius: calc(var(--gg-btn-s) / 2);
+    --gg-fill: var(--gg-secondary-container);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    transition: background-color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
+}
+
+.md-footer .md-social__link:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
+
+.md-footer .md-social__link svg { width: 1rem; height: 1rem; max-height: none; fill: currentcolor; }
