@@ -12,5 +12,6 @@ for (const [, path] of css.matchAll(/url\("(.+?\.svg)"\)/g)) {
 export const assets = {
   "lia-design.css": css,
   "motion.js": await read("motion.js"),
+  "filters.js": await read("filters.js"),
   "loading-Apache-2.0.txt": await read("loading-Apache-2.0.txt")
 };

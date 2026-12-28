@@ -9,7 +9,7 @@
 - 浏览器交互测试使用 Playwright。运行 `npx playwright install chromium` 后执行 `npm run test:browser`，也可设置 `CHROMIUM_PATH` 指向已有 Chromium。
 - 直接用浏览器打开 `dist/index.html`，试用配色、交互卡片、按钮组、筛选和脚注。单独更新预览可运行 `npm run preview`。
 - `scripts/fixtures.json` 保存博客 Python-Markdown 与 Remark 的示例输出。预览不需要安装 Python，也不会读取另一份仓库。
-- `dist/lia-design/` 可整体复制到静态站，包含内嵌图形的 CSS、动效模块和加载器许可。
+- `dist/lia-design/` 可整体复制到静态站，包含内嵌图形的 CSS、动效模块、筛选模块和加载器许可。
 - `npm pack` 生成本地安装包。也可以在应用里安装固定提交的 GitHub 源码归档。本项目没有发布到 npm 注册表。
 
 见 [双站维护说明](docs/design-sharing.md) 和 [M3E 源码调研与交互计划](docs/m3e.md)。
@@ -51,7 +51,7 @@ import "@gledos/lia-design";
 | 图标按钮和标签 | `.lia-icon-btn` 需要可访问名称，`.lia-chip` 用 aria-pressed 表达选中 |
 | 按钮组 | `.lia-group > button` 默认采用连接式，相邻内角随按压变化。在组上设置 `data-variant="standard"` 可让按钮在行内分配剩余空间，按下时向两侧扩展。宿主负责切换 aria-pressed 或 aria-expanded 和业务状态 |
 | 交互卡片 | 给整块可点击的链接或按钮加 `.lia-card`，宿主负责布局、初始圆角和 `--lia-card-fill` 底色，组件负责悬停、焦点、按压与波纹。卡片内避免嵌套按钮 |
-| 搜索框 | `label.lia-search > input[type=search]`，搜索逻辑由宿主提供 |
+| 搜索框 | `.lia-search > input[type=search]`，搜索逻辑由宿主提供 |
 | 图形 | `.lia-badge` 支持 works、actors、control、sources，缺省为圆形 |
 | 正文 | `.lia-prose` 支持提示框、折叠、PyMdown 相邻式选项卡、Python 和 Remark 脚注 |
 | 加载 | 空的 `span.lia-loader` 和 `span.lia-wave`。由宿主控制显示时机并提供 role=status 和文字 |
@@ -64,3 +64,11 @@ import "@gledos/lia-design";
 状态层使用操作元素的 `::before`，焦点环不受波纹裁剪。请把自定义装饰放在子元素内。按压期间可通过 `[data-lia-pressed]` 联动卡片内部的图形，持久选中状态仍由宿主维护。不要依赖波纹节点判断是否按下。
 
 鼠标从落点扩散，触屏等待 120 ms 以区分滚动和轻点。按 Enter 或按钮上的空格键从中心扩散，不模拟点击。减少动效模式保留状态层和焦点环，关闭波纹和按钮宽度动画。链接请使用带 href 的 a，按钮优先用原生 disabled。使用 aria-disabled 时宿主仍须阻止操作。
+
+## 搜索和筛选
+
+从 `@gledos/lia-design/filters` 导入 `installFilters`，传入容器和接收查询字符串的回调。先由宿主写入输入值、aria-pressed 和初始结果。回调在输入法提交、清空搜索、点击标签或打开搜索视图时运行。可读取各组的选中值进行筛选。返回值提供 reset() 清空条件和 dispose() 解除绑定。
+
+- `.lia-chips` 中放带 aria-pressed 的 `button.lia-chip`，默认多选。组上加 data-single 可互斥切换。可选的 data-all 按钮表示不限条件。
+- `.lia-search` 内放有可访问名称的搜索输入框和可选的 data-search-clear 按钮。Escape 先清除关键词。参考[组件预览](scripts/design-preview.html)。
+- 需要全屏搜索时，将搜索框单独包一层，另提供 data-search-open 按钮和 `dialog.lia-search-view`。在对话框内放 data-search-slot 容器、data-search-back 按钮和宿主的结果列表。打开后同一个搜索框移入容器，回车或关闭后回到原位。入口内的 data-search-label 可显示当前查询。宿主决定在哪些屏宽显示入口。

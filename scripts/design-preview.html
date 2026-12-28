@@ -60,8 +60,8 @@ small { display:block; color:var(--lia-on-surface-variant); }
 </div>
 <p id="sample">按住试试看，松开后改变这行文字的大小。</p>
 <div class="pane">
-<label class="lia-search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="筛选下方标签" aria-label="筛选标签"></label>
-<div class="tools" id="tags"><button class="lia-chip" aria-pressed="false">游戏</button><button class="lia-chip" aria-pressed="true">技术与工具</button><button class="lia-chip" aria-pressed="false">网络文化</button></div>
+<div class="lia-search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="筛选下方标签" aria-label="筛选标签"><button type="button" class="lia-icon-btn" data-search-clear aria-label="清空搜索" hidden>✕</button></div>
+<div class="tools lia-chips" role="group" aria-label="标签" id="tags"><button class="lia-chip" aria-pressed="false">游戏</button><button class="lia-chip" aria-pressed="true">技术与工具</button><button class="lia-chip" aria-pressed="false">网络文化</button></div>
 <div class="tools"><button class="lia-icon-btn" aria-label="全选标签" id="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 13 5 5L18 7M11 16l2 2L23 8"/></svg></button>
 <button class="lia-btn" data-tone="text" id="reset">清除筛选</button><small role="status" id="count"></small></div></div>
 <h2 id="preview">提示与选项卡</h2><div class="lia-prose" id="tabs"><!-- extra --></div>
@@ -72,6 +72,7 @@ small { display:block; color:var(--lia-on-surface-variant); }
 </main>
 <script type="module">
 <!-- motion -->
+<!-- filters -->
 const get = id => document.getElementById(id);
 const pressed = (el, value) => el.setAttribute("aria-pressed", String(value));
 installMotion(document.body);
@@ -96,9 +97,8 @@ function refresh() {
   tags.forEach(t => t.hidden = !t.textContent.includes(search.value.trim()));
   get("count").textContent = "已选 " + tags.filter(t => t.ariaPressed === "true").length + " 项";
 }
-tags.forEach(t => t.onclick = () => { pressed(t,t.ariaPressed !== "true"); refresh(); });
-search.oninput = refresh;
-get("reset").onclick = () => { search.value = ""; tags.forEach(t => pressed(t,false)); refresh(); };
+const filters = installFilters(document.querySelector(".pane"), refresh);
+get("reset").onclick = filters.reset;
 get("all").onclick = () => { tags.filter(t => !t.hidden).forEach(t => pressed(t,true)); refresh(); };
 refresh();
 </script>

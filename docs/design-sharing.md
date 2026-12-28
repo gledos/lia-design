@@ -29,7 +29,7 @@ diff -u tokens.css dist/tokens.next.css
 
 ## 让 ggame 分步接入
 
-1. 在本仓库运行 `npm run build`。把 dist/lia-design/ 下的三个文件作为同一版本保存在 ggame 的静态资源目录，记录来源版本。用本地文件加载，不需要让 Zensical 通过 npm 构建。首次只在组件示例区域启用。
+1. 在本仓库运行 `npm run build`。把 dist/lia-design/ 下的四个文件作为同一版本保存在 ggame 的静态资源目录，记录来源版本。用本地文件加载，不需要让 Zensical 通过 npm 构建。首次只在组件示例区域启用。
 2. 为示例容器添加 `lia-design`。ggame 默认根字号为 20px，将 `--lia-unit` 设为 `1rem`。将主题和减少动效设置同步到容器。下面的例子适用于主题属性在外层的情况。
 3. 先迁移没有脚本的组件。连接按钮沿用原生 aria 状态。替换一个组件后删除它旧的样式和水波纹绑定，避免两次触发。保留旧版样式包便于回退。
 4. ggame 使用 alternate_style=true，选项卡标签与正文分开。保留 Zensical 的切换逻辑，单独为 .tabbed-labels 适配视觉。博客采用相邻的 input、label、面板结构。不能用第几个子元素推测另一站的标签关系。

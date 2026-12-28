@@ -294,3 +294,79 @@
     transition-timing-function: ease-out;
   }
 }
+
+/* Reserve the checkmark slot so toggling a chip never reflows its neighbours. */
+.lia-design .lia-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.lia-design .lia-chips .lia-chip {
+  min-height: max(2.25rem, var(--lia-chip-h));
+  gap: .4em;
+  padding-inline: .7em 1em;
+  overflow-wrap: anywhere;
+}
+.lia-design .lia-chips .lia-chip::after {
+  content: "";
+  order: -1;
+  flex: none;
+  width: .72em;
+  height: .38em;
+  margin-top: -.18em;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) scale(.3);
+  opacity: 0;
+}
+.lia-design .lia-chips .lia-chip[aria-pressed=true] {
+  background: var(--lia-primary-container);
+  color: var(--lia-on-primary-container);
+  border-color: transparent;
+}
+.lia-design .lia-chips .lia-chip[aria-pressed=true]::after {
+  transform: rotate(-45deg);
+  opacity: 1;
+}
+.lia-design .lia-search { min-width: 0; gap: .65rem; padding-inline-end: .5rem; }
+.lia-design .lia-search:focus-within {
+  border-radius: var(--lia-radius-l);
+  color: var(--lia-primary);
+}
+.lia-design .lia-search input { color: var(--lia-on-surface); width: 100%; }
+.lia-design .lia-search:has([data-search-clear]) input::-webkit-search-cancel-button { display: none; }
+.lia-design .lia-search [data-search-clear] { flex: none; --lia-fill: transparent; color: inherit; }
+.lia-design .lia-search-view {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  background: var(--lia-surface);
+  color: var(--lia-on-surface);
+  overscroll-behavior: contain;
+}
+.lia-design .lia-search-view [data-search-slot] {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.lia-design .lia-search-view .lia-search { flex: 1; background: var(--lia-surface-container); }
+.lia-design .lia-search-view [data-search-back] { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lia-design:not([data-reduce-motion]) .lia-chips .lia-chip::after {
+    transition: transform var(--lia-motion-shape), opacity var(--lia-motion-fast);
+  }
+  .lia-design:not([data-reduce-motion]) .lia-search {
+    transition: border-radius var(--lia-motion-shape), color var(--lia-motion-fast);
+  }
+  .lia-design:not([data-reduce-motion]) .lia-search-view[open] { animation: lia-search-in .25s ease-out; }
+}
+@keyframes lia-search-in {
+  from { opacity: 0; transform: translateY(1rem); }
+}

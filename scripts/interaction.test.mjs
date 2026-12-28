@@ -78,3 +78,26 @@ test("按钮组、卡片与波纹使用同一套按压状态", async t => {
   await page.mouse.up();
   assert.deepEqual(errors, []);
 });
+
+test("标签可多选，中文组词不提前过滤，清空搜索后保留选择", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  const input = page.getByRole("searchbox");
+  await page.locator("#tags button").first().click();
+  assert.equal(await page.locator("#tags [aria-pressed=true]").count(), 2);
+  await input.dispatchEvent("compositionstart");
+  await input.fill("you");
+  assert.equal(await page.locator("#tags button:visible").count(), 3);
+  await input.fill("游戏");
+  await input.dispatchEvent("compositionend");
+  assert.equal(await page.locator("#tags button:visible").count(), 1);
+  await page.click("[data-search-clear]");
+  assert(await input.evaluate(el => el === document.activeElement));
+  assert.equal(await page.locator("#tags [aria-pressed=true]:visible").count(), 2);
+  await page.click("#reset");
+  assert.equal(await page.locator("#tags [aria-pressed=true]").count(), 0);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
