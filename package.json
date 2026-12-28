@@ -1,6 +1,6 @@
 {
   "name": "@gledos/lia-design",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -19,9 +19,10 @@
     "url": "git+https://github.com/gledos/lia-design.git"
   },
   "scripts": {
-    "test": "node --test scripts/design.test.mjs",
+    "prose": "node scripts/adapt-prose.mjs",
+    "test": "node scripts/adapt-prose.mjs --check && node --test scripts/design.test.mjs",
     "preview": "node scripts/preview-design.mjs",
-    "build": "node scripts/export-design.mjs && npm run preview",
+    "build": "npm run prose && node scripts/export-design.mjs && npm run preview",
     "test:browser": "npm run preview && node --test scripts/interaction.test.mjs"
   },
   "devDependencies": {
@@ -30,6 +31,7 @@
   },
   "files": [
     "*.css",
+    "ggame",
     "motion.js",
     "motion.d.ts",
     "shapes",

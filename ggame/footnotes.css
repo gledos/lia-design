@@ -1,0 +1,94 @@
+/* -------------------- 脚注 --------------------
+   整块是浅灰底的大圆角面板；每条来源是一块白底的小面（MD3 Expressive 的分段列表），
+   编号放进小圆标里。存档链接（Internet Archive、Archive Today）和其它脚注链接一样，不另加样式。 */
+
+.md-typeset .footnote {
+    margin-top: var(--gg-space-section);
+    padding: .5rem;
+    font-size: var(--gg-font-label-s);
+    line-height: 1.55;
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
+}
+
+.md-typeset .footnote > hr { display: none; }
+
+.md-typeset .footnote > ol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gg-list-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: gg-fn;
+}
+
+.md-typeset .footnote > ol > li {
+    position: relative;
+    margin: 0;
+    padding: .3rem .6rem .3rem 1.95rem;
+    border-radius: var(--gg-radius-s);
+    background: var(--md-default-bg-color);
+    counter-increment: gg-fn;
+}
+
+/* 两端的圆角 = 外面面板的圆角 − 面板的内边距，内外两条圆弧才同心 */
+.md-typeset .footnote > ol > li:first-child { border-top-left-radius: calc(var(--gg-radius-xl) - .5rem); border-top-right-radius: calc(var(--gg-radius-xl) - .5rem); }
+.md-typeset .footnote > ol > li:last-child { border-bottom-left-radius: calc(var(--gg-radius-xl) - .5rem); border-bottom-right-radius: calc(var(--gg-radius-xl) - .5rem); }
+
+.md-typeset .footnote > ol > li::before {
+    content: counter(gg-fn);
+    position: absolute;
+    top: .3rem;
+    left: .5rem;
+    min-width: 1rem;
+    height: 1rem;
+    padding: 0 .2rem;
+    box-sizing: border-box;
+    border-radius: .5rem;
+    background: var(--gg-secondary-container);
+    color: var(--gg-on-secondary-container);
+    font-size: var(--gg-font-label-s);
+    font-weight: var(--gg-weight-label);
+    line-height: 1rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .footnote > ol > li > p { margin: 0; }
+.md-typeset .footnote > ol > li > p + p { margin-top: .4rem; }
+
+/* 点脚注编号跳到这里时，这一条短暂换成浅蓝底 */
+.md-typeset .footnote > ol > li:target { background: color-mix(in srgb, var(--gg-primary-container) 60%, var(--md-default-bg-color)); }
+
+/* 回到正文的箭头：主题平时把它设成透明、悬停才出现，但透明时照样占位置，会挤出看不见的空行。
+   改成一直显示。一条脚注在正文里被引用了几次时，像维基百科那样在箭头后面标 a、b、c……，每个都能跳回对应的引用处。 */
+.md-typeset .footnote > ol > li { counter-reset: gg-fn-back; }
+
+.md-typeset .footnote-backref {
+    color: var(--md-default-fg-color--light);
+    text-decoration: none;
+    opacity: 1;
+    transform: none;
+    transition: color var(--gg-motion-fast);
+}
+
+/* 平时和脚注文字一样浅；鼠标移到这条脚注上时变深，移到箭头上时是主色 */
+.md-typeset .footnote > ol > li:hover .footnote-backref { color: var(--gg-on-surface); }
+.md-typeset .footnote > ol > li .footnote-backref:hover { color: var(--gg-primary); }
+
+/* 引用不止一次时：第一个箭头后面标 a，后面的只显示字母 */
+.md-typeset .footnote-backref:has(+ .footnote-backref),
+.md-typeset .footnote-backref + .footnote-backref { counter-increment: gg-fn-back; }
+
+.md-typeset .footnote-backref:has(+ .footnote-backref)::after,
+.md-typeset .footnote-backref + .footnote-backref::after {
+    content: counter(gg-fn-back, lower-alpha);
+    margin: 0 .1rem 0 .05rem;
+    line-height: 0;  /* 字母往上抬了一点，不设的话会把这一行撑高，文字和编号圆标就错开了 */
+    font-size: var(--gg-font-label-s);
+    font-weight: var(--gg-weight-label);
+    vertical-align: .1em;
+}
+
+.md-typeset .footnote-backref + .footnote-backref::before { display: none; }

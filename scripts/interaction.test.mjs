@@ -169,3 +169,23 @@ test("菜单、排序、对话框和表单控件可用键盘操作", async t => 
   assert(await page.locator("[data-dialog]").evaluate(el => el === document.activeElement));
   assert.deepEqual(errors, []);
 });
+
+test("ggame 正文在两种脚注结构和相邻式选项卡下可用", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  await page.locator("#tabs label").last().click();
+  assert.equal(await page.locator("#tabs .tabbed-content:visible").count(), 1);
+  assert.match(await page.locator("#tabs .tabbed-content:visible").innerText(), /窄屏/);
+  for (const button of await page.locator("#renderer button").all()) {
+    await button.click();
+    const item = page.locator("#rendered ol > li").first();
+    assert.equal(await item.evaluate(el => getComputedStyle(el.parentNode).gap), "2px");
+    const links = item.locator("a[href^='#']");
+    assert.equal(await links.count(), 2);
+    assert.ok(await links.last().evaluate(el => document.getElementById(el.hash.slice(1)) &&
+      getComputedStyle(el, "::after").content.includes("lower-alpha")));
+  }
+});

@@ -1,0 +1,20 @@
+/* -------------------- 任务清单的复选框 --------------------
+   Markdown 的 - [ ] / - [x]（pymdownx.tasklist）。MD3 的复选框：18px 方框、2px 圆角、2px 边框；
+   勾上时填主色、画勾。条目里的清单只是标记，不能点，所以不按 MD3 的「禁用」变淡。 */
+
+.md-typeset .task-list-item > input[type=checkbox] {
+    appearance: none;
+    width: .9rem;
+    height: .9rem;
+    margin: 0;  /* 位置用主题的绝对定位（放在列表符号的位置） */
+    box-sizing: border-box;
+    border: 2px solid var(--gg-on-surface-variant);
+    border-radius: 2px;
+    background: transparent center / 100% no-repeat;
+}
+
+.md-typeset .task-list-item > input[type=checkbox]:checked {
+    border-color: var(--gg-primary);
+    background-color: var(--gg-primary);
+    background-image: var(--gg-check);
+}

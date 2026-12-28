@@ -1,6 +1,12 @@
 # 从 ggame 到 Lia Design
 
-第二阶段基于 ggame 的 `fa3ec611afd29553be745c6f5c95e1308ac2de74`。共享样式和交互在本仓库维护。博客锁定 GitHub 提交，ggame 暂时保留自己的实现。
+第二阶段基于 ggame 的 `fa3ec611afd29553be745c6f5c95e1308ac2de74`。共享样式和交互在本仓库维护。博客锁定 GitHub 提交，ggame 的正文通过本地副本接入，其余组件仍由站点维护。
+
+## 第六阶段的正文同步
+
+以 ggame 的 docs/css/md3.css 为准，八组原生规则保存在 ggame/。只在这里改共用样式。运行 npm run build 和 npm test，再运行 npm run test:browser。脚本将原生文件复制到 dist/ggame/，同时将选择器、色彩和尺寸映射到博客的 prose.css。提交生成文件，测试会检查它是否过期。scripts/prose-base.css 补充无 Zensical 主题时需要的布局、图标与 PyMdown 相邻选项卡。
+
+在 Wiki 工作树中同步 dist/ggame/*.css 到 vendor/lia-design/，核对文件列表和版本。每组在 docs/css/md3.css 的原位置有一个同名标记。通过 ./build-preview.sh --drafts 验证提示框、环绕、表格和脚注，再用普通构建检查站点。Wiki 继续负责字体、图片识别、链接标记、导航和选项卡交互。博客锁定同一提交并保留现有 Markdown 渲染器。
 
 ## 来源和改动
 
@@ -27,7 +33,7 @@ diff -u tokens.css dist/tokens.next.css
 
 确认差异后再替换 tokens.css。脚本只读两组变量，组件选择器、动效、图形与许可需要按表单独检查。不要把整份 md3.css 覆盖到共享层。新增变量若依赖 Wiki 的类名、图标或 --md-*，先在宿主完成映射。更新来源提交号，运行 npm test 和 npm run build，再核对 320px、390px 和桌面宽度下的键盘焦点、明暗配色、减少动效、长标题、重复脚注和选项卡。
 
-## 让 ggame 分步接入
+## 让 ggame 分步接入其余组件
 
 1. 在本仓库运行 `npm run build`。把 dist/lia-design/ 下的五个文件作为同一版本保存在 ggame 的静态资源目录，记录来源版本。用本地文件加载，不需要让 Zensical 通过 npm 构建。首次只在组件示例区域启用。
 2. 为示例容器添加 `lia-design`。ggame 默认根字号为 20px，将 `--lia-unit` 设为 `1rem`。将主题和减少动效设置同步到容器。下面的例子适用于主题属性在外层的情况。

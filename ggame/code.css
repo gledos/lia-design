@@ -1,0 +1,18 @@
+.md-typeset pre, .md-typeset pre code {
+    font-family: var(--gg-code-face, "GG M PLUS 1 Code"), "Sarasa Mono SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+    /* 清掉正文显式开启的 kern 和 liga，避免日文假名等被成对收窄。 */
+    font-feature-settings: normal;
+    font-variant-ligatures: none;
+    font-kerning: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+}
+/* 一个完整的 Emoji 占一格，字形比格子大时由 code-emoji.js 缩小。 */
+.gg-code-emoji { display: inline-block; width: 1em; white-space: nowrap; line-height: 1; }
+.gg-code-emoji > span { display: inline-block; transform-origin: left center; }
+
+.md-typeset pre > code { border-radius: var(--gg-radius-block); }
+/* 直接写在 <pre> 里的字符画、日历没有 <code>，主题不给它加滚动条，手机上会撑宽整页 */
+.md-typeset pre:not(:has(> code)) { overflow-x: auto; }

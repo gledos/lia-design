@@ -1,0 +1,115 @@
+/* -------------------- 提示框 --------------------
+   MD3 的浅色容器：每种提示框归到一个色系，底色是该色系的颜色调得很淡，图标和展开箭头用该色系的深色。
+   色系：蓝（备注、摘要、信息、日期、邮件）、绿（提示、成功）、琥珀（警告、疑问、示例）、
+   红（危险、失败、错误）、玫红（规则）、中性灰（引用）。
+   颜色在亮色、暗色下各有一套；底色用 color-mix 从强调色和页面底色混出来，暗色时自动跟着变。 */
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) {
+    --gg-callout: #3d5f90;
+    border: 0;
+    border-radius: var(--gg-radius-callout);
+    box-shadow: none;
+    background-color: color-mix(in srgb, var(--gg-callout) 9%, var(--md-default-bg-color));
+    font-size: var(--gg-font-body-m);
+}
+
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)) {
+    --gg-callout: #a8c8ff;
+    background-color: color-mix(in srgb, var(--gg-callout) 11%, var(--md-default-bg-color));
+}
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.tip, .success, .hint, .check, .done) { --gg-callout: #2e6b46; }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.warning, .question, .example, .caution, .attention, .help, .faq) { --gg-callout: #8a5a00; }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.danger, .failure, .bug, .error, .fail, .missing) { --gg-callout: var(--gg-error); }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)).rule { --gg-callout: #9c4060; }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.quote, .cite) { --gg-callout: #5d5f67; }
+
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.tip, .success, .hint, .check, .done) { --gg-callout: #94d5a8; }
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.warning, .question, .example, .caution, .attention, .help, .faq) { --gg-callout: #f2be6b; }
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)).rule { --gg-callout: #ffb1c6; }
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.quote, .cite) { --gg-callout: #c4c6d0; }
+
+/* 引用用得最多（上千处），底色再淡一点，接近页面上其它浅灰的面 */
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.quote, .cite) { background-color: var(--gg-surface-container-low); }
+
+/* 提示框里再套提示框（例如「其它人所记录的审查」里一季一个大框、里面每部番剧一个小框）：
+   同一种提示框底色一样，内外分不清。里面一层改用很淡的同色系底（3%），像卡片里的一条条列表项；
+   再往里一层回到原来的深浅，一层层交替。侧边栏（.inline）不算，它有自己的样式。 */
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)):not(.inline) {
+    background-color: color-mix(in srgb, var(--gg-callout) 3%, var(--md-default-bg-color));
+}
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)):not(.inline) {
+    background-color: color-mix(in srgb, var(--gg-callout) 9%, var(--md-default-bg-color));
+}
+
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)):not(.inline) {
+    background-color: color-mix(in srgb, var(--gg-callout) 4%, var(--md-default-bg-color));
+}
+
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)):not(.inline) {
+    background-color: color-mix(in srgb, var(--gg-callout) 11%, var(--md-default-bg-color));
+}
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) > :is(.admonition-title, summary) {
+    font-weight: var(--gg-weight-title);
+    color: var(--gg-on-surface);
+}
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) > :is(.admonition-title, summary)::before { background-color: var(--gg-callout); }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) > :is(.admonition-title, summary)::after { color: var(--gg-callout); }
+
+/* 「相关链接」（只有标题和一个列表的摘要框）：MD3 Expressive 的分段列表，
+   每条是一块白底的小面，彼此隔 2px，整组的上下两端是大圆角。 */
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gg-list-gap);
+    margin: 0 0 .6rem;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li {
+    margin: 0;
+    padding: .5rem .6rem;
+    border-radius: var(--gg-radius-s);
+    background: var(--md-default-bg-color);
+}
+
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li:first-child { border-top-left-radius: var(--gg-radius-l); border-top-right-radius: var(--gg-radius-l); }
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li:last-child { border-bottom-left-radius: var(--gg-radius-l); border-bottom-right-radius: var(--gg-radius-l); }
+
+/* 带说明文字的那种（「《标题》, 网站, 日期.」）：普通文字加链接，说明文字用浅一点的颜色 */
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li:not(.gg-link-only) {
+    color: var(--gg-on-surface-variant);
+    line-height: 1.6;
+}
+
+/* 只有一个链接的那一条（由 extensions/related_links.py 标上 gg-link-only）：整条可点，行末有 › */
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only {
+    padding: 0;
+}
+
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only > a {
+    display: block;
+    padding: .5rem var(--gg-list-pad-end) .5rem var(--gg-list-pad-start);
+    border-radius: inherit;
+    background: var(--gg-chevron) no-repeat var(--gg-list-chevron);
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only > a:is(:hover, :focus-visible) {
+    background-color: var(--gg-state-hover);
+}
+
+/* 外链：行末换成斜向右上的箭头，不再在文字后面另加外链符号（external_link_icon.css 的 ::after）。
+   主题加载后会把站内链接改写成完整网址，所以和 external_link_icon.css 一样按网址排除本站和本机预览 */
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only > a[href^="http"]:not([href*="//ggame.gledos.science"], [href*="//127.0.0.1"], [href*="//localhost"]) {
+    background-image: var(--gg-external);
+}
+
+article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only > a[href^="http"]::after {
+    display: none !important;
+}

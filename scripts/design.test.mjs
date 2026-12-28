@@ -38,7 +38,7 @@ test("静态导出内嵌图形，脚本没有框架依赖", async () => {
   const { assets } = await import("./design-assets.mjs");
   const css = assets["lia-design.css"];
   assert.doesNotMatch(css, /@import|url\("\.\//);
-  assert.equal(css.match(/data:image\/svg\+xml/g).length, 4);
+  assert.equal(css.match(/data:image\/svg\+xml/g).length, 13);
   assert.doesNotMatch(assets["motion.js"], /^import /m);
   assert.match(assets["loading-Apache-2.0.txt"], /Apache License/);
 });

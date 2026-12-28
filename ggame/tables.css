@@ -1,0 +1,33 @@
+/* -------------------- 表格 --------------------
+   圆角外框，表头用浅灰底，行之间只留细线。 */
+
+/* 表格外面的滚动容器按表格的自然宽度排版（主题的负外边距左右各 .8rem，提示框里各 .6rem，所以上限要加回来）。
+   旁边有元数据侧边栏时：放得下就排在侧边栏旁边；放不下，浏览器会把它整块排到侧边栏下方，
+   而不是挤成一条窄列、横向滚动一整张表（一到三列的例外，外面套了 .gg-beside，会收窄，见 images.css）。纯 CSS，加载时不会跳动。 */
+.md-typeset .md-typeset__scrollwrap { width: max-content; max-width: calc(100% + 1.6rem); }
+.md-typeset :is(.admonition, details) .md-typeset__scrollwrap { max-width: calc(100% + 1.2rem); }
+
+/* 表格下方和段落一样只留滚动框的外边距：主题把表格排成行内块，底下会留出文字基线的空隙（约 8px），
+   外层又有 .5em 的下外边距，加起来比段落多空 15px，提示框以表格结尾时尤其明显 */
+.md-typeset .md-typeset__table { margin-bottom: 0; }
+.md-typeset .md-typeset__table > table { vertical-align: top; }
+
+.md-typeset table:not([class]) {
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-block);
+    overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+    background: var(--gg-surface-container);
+    color: var(--gg-on-surface);
+}
+
+.md-typeset table:not([class]) td {
+    border-top: 1px solid var(--gg-outline-variant);
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+    background: var(--gg-surface-container-low);
+    box-shadow: none;
+}

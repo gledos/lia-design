@@ -1,0 +1,74 @@
+.lia-design .lia-prose {
+    --lia-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 9.2 3.3 3.3L14 5.8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");  /* 复选框的勾，颜色同 --lia-on-primary */
+    --lia-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2374777f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+    --lia-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2374777f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16 16 8M9 8h7v7'/%3E%3C/svg%3E");
+}
+.lia-design[data-theme="dark"] .lia-prose {
+    --lia-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 9.2 3.3 3.3L14 5.8' fill='none' stroke='%2305305f' stroke-width='2'/%3E%3C/svg%3E");
+    --lia-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e9099' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+    --lia-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e9099' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16 16 8M9 8h7v7'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+.lia-design:not([data-theme="light"]) .lia-prose {
+    --lia-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 9.2 3.3 3.3L14 5.8' fill='none' stroke='%2305305f' stroke-width='2'/%3E%3C/svg%3E");
+    --lia-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e9099' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+    --lia-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e9099' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16 16 8M9 8h7v7'/%3E%3C/svg%3E");
+}
+}
+.lia-design .lia-prose { line-height: 1.8; overflow-wrap: anywhere; }
+.lia-design .lia-prose a { color: var(--lia-link); text-underline-offset: .15em; }
+.lia-design .lia-prose :is(img, video) { max-width: 100%; height: auto; }
+.lia-design .lia-prose pre { overflow: auto; border-radius: var(--lia-radius-block); padding: 1em; }
+.lia-design .lia-prose :is(.admonition, details) {
+  margin: 1em 0;
+  padding: .75em 1em;
+}
+.lia-design .lia-prose blockquote { margin-inline: 0; }
+.lia-design .lia-prose table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; border-spacing: 0; }
+.lia-design .lia-prose :is(th, td) { padding: .45em .75em; min-width: 4.5em; text-align: start; }
+.lia-design .lia-prose .task-list-item { list-style: none; }
+.lia-design .lia-prose .task-list-item input { vertical-align: middle; }
+.lia-design .lia-prose .admonition-title { margin-top: 0; }
+.lia-design .lia-prose summary::marker { color: var(--lia-callout); }
+.lia-design .lia-prose details[open] > summary { margin-bottom: .6em; }
+.lia-design .lia-prose :is(.footnote-backref,[data-footnote-backref]) + :is(.footnote-backref,[data-footnote-backref]) { font-size: 0; }
+.lia-design .lia-prose [data-footnote-backref] sup { display: none; }
+.lia-design .lia-prose { --lia-code-face: "GG M PLUS 1 Code"; }
+.lia-design .lia-prose summary { cursor: pointer; }
+.lia-design .lia-prose :is(.admonition, details) > :last-child { margin-bottom: 0; }
+
+/* PyMdown adjacent markup. Do not hide panels in Zensical's alternate layout. */
+.lia-design .lia-prose .tabbed-set:has(> input + label) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lia-list-gap);
+}
+.lia-design .lia-prose .tabbed-set > input:has(+ label) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.lia-design .lia-prose .tabbed-set > input + label {
+  cursor: pointer;
+  padding: .5em 1.1em;
+  background: var(--lia-surface-container-highest);
+  border-radius: var(--lia-radius-s);
+  transition: border-radius var(--lia-motion-shape);
+}
+.lia-design .lia-prose .tabbed-set > input:checked + label {
+  border-radius: var(--lia-unit);
+  color: var(--lia-on-primary);
+  background: var(--lia-primary);
+}
+.lia-design .lia-prose .tabbed-set > input:focus-visible + label { outline: var(--lia-focus-ring); }
+.lia-design .lia-prose .tabbed-set > input + label + .tabbed-content { order: 1; width: 100%; min-width: 0; }
+.lia-design .lia-prose .tabbed-set > input:not(:checked) + label + .tabbed-content { display: none; }
+
+.lia-design .lia-prose .footnotes > .sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

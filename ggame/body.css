@@ -1,0 +1,31 @@
+/* -------------------- 正文 --------------------
+   二级标题字重调轻一点；引用块左边是圆头的竖条；可点开放大的图片加圆角。 */
+
+.md-typeset h2 { font-weight: var(--gg-weight-title); letter-spacing: 0; }
+
+/* [dir] 前缀：主题的规则写成 [dir=ltr] .md-typeset blockquote，不加就盖不过它，会出现两根竖线 */
+[dir] .md-typeset blockquote {
+    border-left: 0;
+    border-right: 0;
+    padding-left: .9rem;
+    position: relative;
+    color: var(--gg-on-surface-variant);
+}
+
+.md-typeset blockquote::before {
+    content: "";
+    position: absolute;
+    top: .1rem;
+    bottom: .1rem;
+    left: 0;
+    width: .2rem;
+    border-radius: .1rem;
+    background: var(--gg-outline-variant);
+}
+
+.md-typeset a.glightbox > img { border-radius: var(--gg-radius-block); }
+
+/* 带透明通道的图（标志、图标）不切圆角：四角可能有图形，切掉就缺了一块。
+   SVG 按扩展名判断；位图在构建时由 scripts/image_attrs.py 加 gg-alpha，没登记的由 js/image-alpha.js 加载后查；
+   短边不到 64 像素的小图（旗帜、图标）也加，圆角会切掉一大块。 */
+.md-typeset a.glightbox > :is(img[src$=".svg"], img[src*=".svg#"], img.gg-alpha) { border-radius: 0; }

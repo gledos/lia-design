@@ -1,0 +1,12 @@
+/* -------------------- 正文链接 --------------------
+   主题本来就给链接加下划线；改成细一点、浅一点的线，悬停时变实。 */
+
+.md-typeset a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+    text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+}
+
+.md-typeset a:is(:hover, :focus-visible) {
+    text-decoration-color: currentcolor;
+}

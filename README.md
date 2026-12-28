@@ -53,7 +53,7 @@ import "@gledos/lia-design";
 | 交互卡片 | 给整块可点击的链接或按钮加 `.lia-card`，宿主负责布局、初始圆角和 `--lia-card-fill` 底色，组件负责悬停、焦点、按压与波纹。卡片内避免嵌套按钮 |
 | 搜索框 | `.lia-search > input[type=search]`，搜索逻辑由宿主提供 |
 | 图形 | `.lia-badge` 支持 works、actors、control、sources，缺省为圆形 |
-| 正文 | `.lia-prose` 支持提示框、折叠、PyMdown 相邻式选项卡、Python 和 Remark 脚注 |
+| 正文 | `.lia-prose` 从 [ggame 原生规则](ggame/) 生成，包含链接、提示框、代码、表格、脚注、引用与图片、任务清单和选项卡，见[同步说明](docs/design-sharing.md) |
 | 加载 | 空的 `span.lia-loader` 和 `span.lia-wave`。由宿主控制显示时机并提供 role=status 和文字 |
 
 关闭 JavaScript 后保留原生导航、按钮和折叠。水波纹与七种形状的插值由 installMotion 加强。它只注册一次，返回清理函数。若局部导航会替换根元素，卸载前调用清理函数，再为新根安装。用户选择减少动效时在根上添加 `data-reduce-motion`，系统减少动效设置始终优先。加载器会动态插入样式，严格禁止内联样式的站点应改为构建期生成关键帧。
