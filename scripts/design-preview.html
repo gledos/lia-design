@@ -55,6 +55,10 @@ small { display:block; color:var(--lia-on-surface-variant); }
 <a href="#notes" class="lia-card sample-card"><strong>交互卡片 ↘</strong><small>按住查看波纹，松开跳到脚注。</small></a>
 </section>
 <section><h2 id="actions">按钮与标签</h2>
+<div class="lia-group" data-variant="standard" data-size="small" role="group" aria-label="示例字号" id="size">
+<button aria-pressed="true">小</button><button aria-pressed="false">中</button><button aria-pressed="false">大</button>
+</div>
+<p id="sample">按住试试看，松开后改变这行文字的大小。</p>
 <div class="pane">
 <label class="lia-search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="筛选下方标签" aria-label="筛选标签"></label>
 <div class="tools" id="tags"><button class="lia-chip" aria-pressed="false">游戏</button><button class="lia-chip" aria-pressed="true">技术与工具</button><button class="lia-chip" aria-pressed="false">网络文化</button></div>
@@ -79,6 +83,7 @@ function choose(id, update) {
   });
   update(0);
 }
+choose("size", i => get("sample").style.fontSize = [".9rem", "1rem", "1.2rem"][i]);
 choose("theme", i => document.body.dataset.theme = ["auto","light","dark"][i]);
 choose("renderer", i => get("rendered").replaceChildren(get(i ? "remark" : "python").content.cloneNode(true)));
 get("reduce").onclick = () => {

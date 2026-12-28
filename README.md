@@ -6,6 +6,7 @@
 
 使用 Node.js 22 或更高版本。在仓库根目录运行 `npm ci`、`npm test` 和 `npm run build`。
 
+- 浏览器交互测试使用 Playwright。运行 `npx playwright install chromium` 后执行 `npm run test:browser`，也可设置 `CHROMIUM_PATH` 指向已有 Chromium。
 - 直接用浏览器打开 `dist/index.html`，试用配色、交互卡片、按钮组、筛选和脚注。单独更新预览可运行 `npm run preview`。
 - `scripts/fixtures.json` 保存博客 Python-Markdown 与 Remark 的示例输出。预览不需要安装 Python，也不会读取另一份仓库。
 - `dist/lia-design/` 可整体复制到静态站，包含内嵌图形的 CSS、动效模块和加载器许可。
@@ -48,7 +49,7 @@ import "@gledos/lia-design";
 | --- | --- |
 | 实心、色调、文字按钮 | `.lia-btn` 默认实心，可设 `data-tone="tonal"` 或 `text` |
 | 图标按钮和标签 | `.lia-icon-btn` 需要可访问名称，`.lia-chip` 用 aria-pressed 表达选中 |
-| 连接按钮 | `.lia-group > button`，宿主负责切换 aria-pressed 或 aria-expanded 和业务状态 |
+| 按钮组 | `.lia-group > button` 默认采用连接式，相邻内角随按压变化。在组上设置 `data-variant="standard"` 可让按钮在行内分配剩余空间，按下时向两侧扩展。宿主负责切换 aria-pressed 或 aria-expanded 和业务状态 |
 | 交互卡片 | 给整块可点击的链接或按钮加 `.lia-card`，宿主负责布局、初始圆角和 `--lia-card-fill` 底色，组件负责悬停、焦点、按压与波纹。卡片内避免嵌套按钮 |
 | 搜索框 | `label.lia-search > input[type=search]`，搜索逻辑由宿主提供 |
 | 图形 | `.lia-badge` 支持 works、actors、control、sources，缺省为圆形 |
@@ -56,3 +57,10 @@ import "@gledos/lia-design";
 | 加载 | 空的 `span.lia-loader` 和 `span.lia-wave`。由宿主控制显示时机并提供 role=status 和文字 |
 
 关闭 JavaScript 后保留原生导航、按钮和折叠。水波纹与七种形状的插值由 installMotion 加强。它只注册一次，返回清理函数。若局部导航会替换根元素，卸载前调用清理函数，再为新根安装。用户选择减少动效时在根上添加 `data-reduce-motion`，系统减少动效设置始终优先。加载器会动态插入样式，严格禁止内联样式的站点应改为构建期生成关键帧。
+
+
+## 按压反馈
+
+状态层使用操作元素的 `::before`，焦点环不受波纹裁剪。请把自定义装饰放在子元素内。按压期间可通过 `[data-lia-pressed]` 联动卡片内部的图形，持久选中状态仍由宿主维护。不要依赖波纹节点判断是否按下。
+
+鼠标从落点扩散，触屏等待 120 ms 以区分滚动和轻点。按 Enter 或按钮上的空格键从中心扩散，不模拟点击。减少动效模式保留状态层和焦点环，关闭波纹和按钮宽度动画。链接请使用带 href 的 a，按钮优先用原生 disabled。使用 aria-disabled 时宿主仍须阻止操作。

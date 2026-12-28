@@ -1,0 +1,80 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+test("按钮组、卡片与波纹使用同一套按压状态", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(3000);
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  const middle = page.locator("#size button").nth(1);
+  const card = page.locator(".lia-card");
+  const width = async el => (await el.boundingBox()).width;
+  const group = page.locator("#size");
+  const initial = await width(middle);
+  const total = await width(group);
+  await middle.hover();
+  await page.mouse.down();
+  await page.waitForFunction(() => getComputedStyle(document.querySelector("#size button:nth-child(2)")).flexGrow === "1.4");
+  assert(await width(middle) > initial);
+  assert.equal(await width(group), total);
+  await page.mouse.up();
+  await page.waitForSelector("[data-lia-pressed]", { state: "detached" });
+  assert.equal(await middle.getAttribute("aria-pressed"), "true");
+
+  const theme = page.locator("#theme button").nth(1);
+  await theme.focus();
+  await page.keyboard.down("Space");
+  await page.waitForFunction(() => getComputedStyle(document.querySelector("#theme button:last-child")).borderTopLeftRadius === "16px");
+  await page.keyboard.up("Space");
+  await page.waitForSelector("[data-lia-pressed]", { state: "detached" });
+  assert.equal(await theme.getAttribute("aria-pressed"), "true");
+  await theme.evaluate(el => el.setAttribute("aria-disabled", "true"));
+  await page.waitForSelector(".lia-ripple", { state: "detached" });
+  await page.keyboard.down("Space");
+  assert.equal(await page.locator("[data-lia-pressed],.lia-ripple").count(), 0);
+  await page.keyboard.up("Space");
+
+  await card.focus();
+  await page.keyboard.down("Space");
+  assert.equal(await card.locator(".lia-ripple").count(), 0);
+  await page.keyboard.up("Space");
+  await card.evaluate(el => el.addEventListener("click", e => e.preventDefault()));
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  assert.equal(await card.locator(".lia-ripple").count(), 1);
+  assert(await card.evaluate(el => {
+    const x = parseFloat(el.querySelector(".lia-ripple").style.getPropertyValue("--lia-x"));
+    return Math.abs(x - el.getBoundingClientRect().width / 2) < 1;
+  }));
+  await page.keyboard.up("Enter");
+  await page.waitForSelector(".lia-ripple", { state: "detached" });
+
+  await page.evaluate(() => {
+    const el = document.querySelector(".lia-card");
+    const init = { pointerType: "touch", pointerId: 7, bubbles: true, isPrimary: true };
+    el.dispatchEvent(new PointerEvent("pointerdown", init));
+    el.dispatchEvent(new PointerEvent("pointercancel", init));
+  });
+  await page.waitForTimeout(180);
+  assert.equal(await page.locator("[data-lia-pending],[data-lia-pressed],.lia-ripple").count(), 0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await middle.focus();
+  await page.keyboard.down("Space");
+  assert.equal(await middle.getAttribute("data-lia-pressed"), "");
+  assert.equal(await page.locator(".lia-ripple").count(), 0);
+  assert.equal(await middle.evaluate(el => getComputedStyle(el, "::before").opacity), "0.14");
+  assert.equal(await width(middle), initial);
+  await page.keyboard.up("Space");
+  await page.waitForSelector("[data-lia-pressed]", { state: "detached" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await card.hover();
+  await page.mouse.down();
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  assert.equal(await page.locator("[data-lia-pressed],.lia-ripple").count(), 0);
+  await page.mouse.up();
+  assert.deepEqual(errors, []);
+});

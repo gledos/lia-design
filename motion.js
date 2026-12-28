@@ -30,54 +30,119 @@ export function installMotion(root) {
 
   const controller = new AbortController();
   const options = { signal: controller.signal, passive: true };
-  const reduce = doc.defaultView.matchMedia("(prefers-reduced-motion: reduce)");
+  const win = doc.defaultView;
+  const reduce = win.matchMedia("(prefers-reduced-motion: reduce)");
+  const fading = new Set();
   let press;
-  function release(event) {
-    if (!press || (event?.pointerId != null && event.pointerId !== press.id)) return;
-    const { timer, show, layer } = press;
-    press = null;
-    clearTimeout(timer);
-    if (!layer.isConnected && event?.type === "pointerup") show();
-    if (!layer.isConnected) return;
-    const elapsed = performance.now() - Number(layer.dataset.start);
-    if (layer.hasAttribute("data-pressed")) {
-      const reset = () => layer.removeAttribute("data-pressed");
-      if (elapsed >= 100 || event?.type !== "pointerup") reset();
-      else setTimeout(reset, 100 - elapsed);
-    }
-    const delay = Math.max(0, 225 - elapsed);
-    const fade = layer.animate({ opacity: [1, 0] }, { delay, duration: 375, fill: "forwards" });
-    fade.finished.then(() => layer.remove(), () => layer.remove());
+  let held;
+
+  function control(target) {
+    const host = target.closest("a[href],button");
+    if (!host?.matches(".lia-btn,.lia-icon-btn,.lia-group > button,.lia-chip,.lia-row,.lia-card") ||
+        host.closest(".lia-design") !== root || host.matches(":disabled,[aria-disabled=true]")) return;
+    return host;
   }
-  root.addEventListener("pointerdown", event => {
-    if (event.button !== 0 || !event.isPrimary || reduce.matches || root.hasAttribute("data-reduce-motion")) return;
-    const host = event.target.closest(".lia-btn,.lia-icon-btn,.lia-group > button,.lia-chip,a.lia-row,.lia-card");
-    if (!host || host.closest(".lia-design") !== root || host.matches(":disabled,[aria-disabled=true]")) return;
-    release();
+
+  function show(p) {
+    const { host, point } = p;
+    host.removeAttribute("data-lia-pending");
+    if (control(host) !== host || !host.isConnected) return;
+    host.setAttribute("data-lia-pressed", "");
+    p.start = performance.now();
+    if (reduce.matches || root.hasAttribute("data-reduce-motion")) return;
+
+    const rect = host.getBoundingClientRect();
+    const x = point ? point.x - rect.left : rect.width / 2;
+    const y = point ? point.y - rect.top : rect.height / 2;
+    const radius = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
     const layer = doc.createElement("span");
     layer.className = "lia-ripple";
     layer.setAttribute("aria-hidden", "true");
-    function show() {
-      const rect = host.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const radius = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
-      layer.style.setProperty("--lia-x", x + "px");
-      layer.style.setProperty("--lia-y", y + "px");
-      layer.style.setProperty("--lia-diameter", 2.7 * radius + "px");
-      if (host.matches(".lia-card")) layer.setAttribute("data-pressed", "");
-      layer.dataset.start = String(performance.now());
-      host.append(layer);
-    }
-    press = { id: event.pointerId, layer, show };
-    if (event.pointerType === "touch") press.timer = setTimeout(show, 150);
-    else show();
+    layer.style.setProperty("--lia-x", x + "px");
+    layer.style.setProperty("--lia-y", y + "px");
+    layer.style.setProperty("--lia-diameter", 2.7 * radius + "px");
+    host.append(layer);
+    p.layer = layer;
+  }
+
+  function reset() {
+    if (!held) return;
+    clearTimeout(held.timer);
+    held.host.removeAttribute("data-lia-pressed");
+    held = undefined;
+  }
+
+  function finish(cancel = false) {
+    const p = press;
+    if (!p) return;
+    press = undefined;
+    clearTimeout(p.timer);
+    p.host.removeAttribute("data-lia-pending");
+    // A short tap ends before the scroll detection window closes.
+    if (!cancel && p.start == null) show(p);
+    if (p.start == null) return;
+    const elapsed = performance.now() - p.start;
+    held = p;
+    if (cancel || elapsed >= 120) reset();
+    else p.timer = setTimeout(reset, 120 - elapsed);
+
+    const layer = p.layer;
+    if (!layer) return;
+    if (cancel || !layer.isConnected) return layer.remove();
+    fading.add(layer);
+    const fade = layer.animate({ opacity: [1, 0] }, {
+      delay: Math.max(0, 200 - elapsed), duration: 300, fill: "forwards"
+    });
+    const remove = () => { fading.delete(layer); layer.remove(); };
+    fade.finished.then(remove, remove);
+  }
+
+  function cancelAll() {
+    finish(true);
+    reset();
+    for (const layer of fading) layer.remove();
+    fading.clear();
+  }
+
+  function begin(p, delay = false) {
+    finish(true);
+    reset();
+    press = p;
+    if (delay) {
+      p.host.setAttribute("data-lia-pending", "");
+      p.timer = setTimeout(() => show(p), 120);
+    } else show(p);
+  }
+
+  root.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    const host = control(event.target);
+    if (!host) return;
+    begin({ host, id: event.pointerId, point: { x: event.clientX, y: event.clientY } },
+      event.pointerType === "touch");
   }, options);
-  for (const type of ["pointerup", "pointercancel", "dragstart"]) doc.addEventListener(type, release, options);
-  doc.defaultView.addEventListener("blur", release, options);
+  for (const type of ["pointerup", "pointercancel"]) {
+    doc.addEventListener(type, event => {
+      if (press?.id === event.pointerId) finish(type === "pointercancel");
+    }, { ...options, capture: true });
+  }
+  root.addEventListener("keydown", event => {
+    if (event.repeat || event.isComposing || event.defaultPrevented) return;
+    const host = control(event.target);
+    if (!host || (event.key !== "Enter" && !(event.key === " " && host.matches("button")))) return;
+    begin({ host, key: event.key });
+  }, options);
+  doc.addEventListener("keyup", event => {
+    if (press?.key === event.key) finish();
+  }, { ...options, capture: true });
+  root.addEventListener("focusout", event => {
+    if (press?.key && press.host === event.target) finish(true);
+  }, options);
+  root.addEventListener("dragstart", cancelAll, options);
+  win.addEventListener("blur", cancelAll, options);
+  win.addEventListener("pagehide", cancelAll, options);
   const dispose = () => {
-    clearTimeout(press?.timer);
-    root.querySelectorAll(".lia-ripple").forEach(layer => layer.remove());
+    cancelAll();
     controller.abort();
     installed.delete(root);
   };

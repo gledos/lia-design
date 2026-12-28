@@ -80,13 +80,71 @@
   color: var(--lia-on-primary);
   border-radius: calc(var(--lia-size) / 2);
 }
-.lia-design :is(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row):not(:disabled):is(:hover, :focus-visible) {
-  background-color: color-mix(in srgb, currentcolor 8%, var(--lia-fill));
+/* The state layer follows the surface shape, independently of ripple lifetime. */
+.lia-design :is(button, a[href]):where(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row, .lia-card) {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  --lia-state-color: currentColor;
+  --lia-state-opacity: 0;
 }
-.lia-design .lia-btn:not([data-tone=text], :disabled):hover { box-shadow: var(--lia-elevation-1); }
-.lia-design :is(.lia-btn, .lia-icon-btn, .lia-group > button):enabled:active,
-.lia-design a.lia-btn:active { border-radius: var(--lia-radius-s); }
-.lia-design :is(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button):disabled {
+.lia-design :is(button, a[href]):where(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row, .lia-card)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--lia-state-color);
+  opacity: var(--lia-state-opacity);
+}
+@media (hover: hover) {
+  .lia-design :is(button, a[href]):where(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row, .lia-card):not(:disabled, [aria-disabled=true]):hover {
+    --lia-state-opacity: .08;
+  }
+  .lia-design .lia-btn:not([data-tone=text], :disabled, [aria-disabled=true]):hover {
+    box-shadow: var(--lia-elevation-1);
+  }
+}
+.lia-design :is(button, a[href]):where(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row, .lia-card):not(:disabled, [aria-disabled=true]):focus-visible {
+  --lia-state-opacity: .10;
+  z-index: 2;
+}
+.lia-design :is(button, a[href]):where(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row, .lia-card):not(:disabled, [aria-disabled=true]):is(:active:not([data-lia-pending]), [data-lia-pressed]) {
+  --lia-state-opacity: .14;
+}
+.lia-design :is(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button):not(:disabled, [aria-disabled=true]):is(:active:not([data-lia-pending]), [data-lia-pressed]) {
+  border-radius: calc(.25 * var(--lia-unit));
+}
+.lia-design .lia-group:not([data-variant=standard]) > button:has(+ button:enabled:not([aria-disabled=true]):is(:active:not([data-lia-pending]), [data-lia-pressed])) {
+  border-start-end-radius: var(--lia-radius-l);
+  border-end-end-radius: var(--lia-radius-l);
+}
+.lia-design .lia-group:not([data-variant=standard]) > button:enabled:not([aria-disabled=true]):is(:active:not([data-lia-pending]), [data-lia-pressed]) + button {
+  border-start-start-radius: var(--lia-radius-l);
+  border-end-start-radius: var(--lia-radius-l);
+}
+.lia-design .lia-group[data-variant=standard] { gap: .5rem; }
+.lia-design .lia-group[data-variant=standard] > button {
+  flex: 1 1 auto;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  border-radius: calc(var(--lia-size) / 2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lia-design:not([data-reduce-motion]) :is(button, a[href]):where(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row, .lia-card)::before {
+    transition: opacity var(--lia-motion-fast);
+  }
+  .lia-design:not([data-reduce-motion]) .lia-group[data-variant=standard] > button {
+    transition: flex-grow var(--lia-motion-shape), border-radius var(--lia-motion-shape),
+      background-color var(--lia-motion-fast), color var(--lia-motion-fast);
+  }
+  .lia-design:not([data-reduce-motion]) .lia-group[data-variant=standard] > button:enabled:not([aria-disabled=true]):is(:active:not([data-lia-pending]), [data-lia-pressed]) {
+    flex-grow: 1.4;
+    transition-duration: 110ms;
+  }
+}
+.lia-design :is(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button):is(:disabled, [aria-disabled=true]) {
   cursor: default;
   opacity: .45;
 }
@@ -204,31 +262,32 @@
 
 /* The host owns layout and content. The card owns the interactive surface. */
 .lia-design .lia-card {
-  position: relative;
-  isolation: isolate;
   background-color: var(--lia-card-fill);
   color: var(--lia-on-surface);
   text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
 }
-.lia-design .lia-card:is(:hover, :focus-visible) {
-  background-color: color-mix(in srgb, var(--lia-card-fill) 50%, var(--lia-primary-container));
-  border-radius: var(--lia-radius-xl);
+.lia-design .lia-card:is(a[href], button) { --lia-state-color: var(--lia-primary); }
+.lia-design .lia-card:is(a[href], button):not(:disabled, [aria-disabled=true]):focus-visible {
+  background-color: var(--lia-primary-container);
 }
-.lia-design .lia-card:is(:active, :has(> .lia-ripple[data-pressed])) {
+.lia-design .lia-card:is(a[href], button):not(:disabled, [aria-disabled=true]):is(:active:not([data-lia-pending]), [data-lia-pressed]) {
   background-color: var(--lia-primary-container);
   color: var(--lia-on-primary-container);
-}
-.lia-design .lia-card > .lia-ripple {
-  color: var(--lia-primary);
-  z-index: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
   .lia-design:not([data-reduce-motion]) .lia-card {
     transition: scale var(--lia-motion-shape), border-radius var(--lia-motion-shape),
       background-color var(--lia-motion-fast), color var(--lia-motion-fast);
   }
-  .lia-design:not([data-reduce-motion]) .lia-card:is(:active, :has(> .lia-ripple[data-pressed])) {
+  .lia-design:not([data-reduce-motion]) .lia-card:is(a[href], button):not(:disabled, [aria-disabled=true]):focus-visible {
+    border-radius: var(--lia-radius-xl);
+  }
+  @media (hover: hover) {
+    .lia-design:not([data-reduce-motion]) .lia-card:is(a[href], button):not(:disabled, [aria-disabled=true]):hover {
+      border-radius: var(--lia-radius-xl);
+    }
+  }
+  .lia-design:not([data-reduce-motion]) .lia-card:is(a[href], button):not(:disabled, [aria-disabled=true]):is(:active:not([data-lia-pending]), [data-lia-pressed]) {
     scale: .985;
     border-radius: var(--lia-radius-m);
     transition-duration: 90ms;
