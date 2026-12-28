@@ -2,6 +2,14 @@
 
 第二阶段基于 ggame 的 `fa3ec611afd29553be745c6f5c95e1308ac2de74`。共享样式和交互在本仓库维护。博客锁定 GitHub 提交，ggame 的正文通过本地副本接入，其余组件仍由站点维护。
 
+## 第九阶段的顶栏和站内搜索
+
+header.css 和 header-search.css 保留在 Wiki 的 md3.css 原位置。finder.css 只插入 search-dialog.css 的同名标记，保留 Zensical 的基础样式、许可说明和 Shadow DOM。升级后检查两张样式表、输入法、键盘与 Pagefind 搜索结果。Wiki 的索引、同义词和排序继续由本站维护。
+
+博客的 finder.css 从上述三份文件和 scripts/finder-base.css 生成。短选择器都限定在 .lia-finder 内，避免影响普通页面。顶栏搜索入口使用 .lia-header-search 下的 .lia-search__button，窄屏入口使用 .lia-header__button。入口加 data-finder-open，保留可直达归档的 href。
+
+在 .lia-design 下放一个有唯一 id、aria-label 和 lia-finder 类的 dialog，调用 installFinder(dialog, items, examples)，换页前执行返回的清理函数。传入已公开条目的 title、href、category、tags、summary。href 应由宿主生成，只指向可信页面。小型站点可直接使用 createFinderIndex(items) 做本地筛选。查询解析沿用 ggame docs/js/search.js 的 parse，后续调整语法时同步核对两个版本。示例见 scripts/design-preview.html。
+
 ## 第八阶段的首页、板块与文章列表
 
 ggame/home.css 和 ggame/category-listing.css 保持独立文件，和 section-icons.css、searchbar.css 一起生成 listing.css。同步时复制 dist/ggame/ 的全部 CSS 到 Wiki 的 vendor/lia-design/。前两份按原文件名发布，后两份按原顺序装入 md3.css。构建后检查首页、板块和标签页，并确认 CSS 中的形状地址和源码链接。主页波浪图形取自原首页 SVG，宿主在 .lia-hero__art 内放自己的图标。
@@ -12,7 +20,7 @@ ggame/home.css 和 ggame/category-listing.css 保持独立文件，和 section-i
 
 ## 第七阶段的页面组件
 
-原生文件与正文规则一起保存在 ggame/。tags、heading、path、dates、top、footer 对应标签、标题布局、面包屑、日期、回顶按钮和页脚。构建时从这六组生成 page.css，scripts/page-base.css 只补充没有 Zensical 时缺少的默认布局。npm test 会检查三份生成文件与十八组源文件的对应关系。
+原生文件与正文规则一起保存在 ggame/。tags、heading、path、dates、top、footer 对应标签、标题布局、面包屑、日期、回顶按钮和页脚。构建时从这六组生成 page.css，scripts/page-base.css 只补充没有 Zensical 时缺少的默认布局。npm test 会检查四份生成文件与二十一组源文件的对应关系。
 
 Wiki 将 dist/ggame/*.css 复制到 vendor/lia-design/，另将 dist/ggame/back-top.js 复制到 docs/js/back-top.js，保持加载地址不变。CSS 的对应标记仍在 docs/css/md3.css。同步后确认正文、文章导航、标签页、页脚和回顶。回退时同步回退脚本、样式与标记。
 

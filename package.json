@@ -1,6 +1,6 @@
 {
   "name": "@gledos/lia-design",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,6 +9,8 @@
     "./components.css": "./components.css",
     "./back-top": "./ggame/back-top.js",
     "./listing.css": "./listing.css",
+    "./finder.css": "./finder.css",
+    "./finder": "./finder.js",
     "./page.css": "./page.css",
     "./prose.css": "./prose.css",
     "./motion.css": "./motion.css",
@@ -39,6 +41,8 @@
     "motion.d.ts",
     "shapes",
     "loading-Apache-2.0.txt",
+    "finder.js",
+    "finder.d.ts",
     "filters.js",
     "filters.d.ts",
     "controls.js",

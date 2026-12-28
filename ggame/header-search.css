@@ -1,0 +1,34 @@
+/* -------------------- 页头的搜索按钮 --------------------
+   胶囊形，和首页的搜索栏同一种底色。放大镜和快捷键提示是主题用绝对定位画的，跟着调位置。
+   主题的提示写 ⌘K 或 Ctrl+K，这里换成各系统通用的 /；斜杠后面是给读屏软件的空文字，不读出来。 */
+
+.gg-search .md-search__button {
+    height: 2rem;
+    padding-left: 2.1rem;
+    border-radius: 1rem;
+    --gg-fill: var(--gg-surface-container-highest);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface-variant);
+    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast);
+}
+
+.gg-search .md-search__button:is(:hover, :focus) {
+    background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill));
+    color: var(--gg-on-surface);
+}
+
+.gg-search .md-search__button::before { top: .5rem; left: .7rem; background-color: var(--gg-on-surface-variant); }
+.gg-search .md-search__button::after {
+    content: "/";
+    content: "/" / "";
+    top: .4rem;
+    right: .5rem;
+    box-sizing: border-box;
+    width: 1.2rem;
+    height: 1.2rem;
+    padding: 0;
+    border-radius: var(--gg-radius-s);
+    background: var(--md-default-bg-color);
+    line-height: 1.2rem;
+    text-align: center;
+}

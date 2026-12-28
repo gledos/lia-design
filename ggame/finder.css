@@ -1,0 +1,189 @@
+/* ---- 以下是 ggame 自己加的 MD3 外观（不是从 Zensical 复制的，升级时保留）----
+   颜色用 md3.css 的 --gg-* 变量（自定义属性会穿过 Shadow DOM 继承下来）。
+   面板是大圆角、不透明的面（亮色白底，暗色 surface-container-high），筛选栏深一级；结果项、筛选标签是圆角的，当前项和已选标签用 secondary-container。 */
+.n{border:0;border-radius:28px;background-color:var(--gg-search-surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 2px 6px 2px #00000026,0 1px 2px #0000004d}
+@media(max-width:740px){.n{border-radius:0}}
+.k{padding:8px 12px;border-bottom-color:var(--gg-outline-variant)}
+.e,.e:before{border-radius:50%}
+/* 悬停底色在图标下方，按下时沿用按钮文字色绘制波纹。 */
+.e{color:var(--gg-on-surface-variant)}
+.e:before{background-color:var(--gg-state-hover);z-index:-1}
+.e svg{stroke:currentColor;opacity:1}
+.c input{color:var(--gg-on-surface)}
+.c input::placeholder{color:var(--gg-on-surface-variant)}
+.o{background-color:var(--gg-surface-container-low);border-inline-start-color:var(--gg-outline-variant)}
+.i,.i:before{border-radius:16px}
+.i:before{background-color:var(--gg-state-hover)}
+.i.B:before{background-color:var(--gg-secondary-container)}
+.i.B{color:var(--gg-on-secondary-container)}
+.t,.t:before{border-radius:999px}
+.t:before{background-color:var(--gg-state-hover)}
+.t.h{color:var(--gg-on-secondary-container)}
+.t.h:before{background-color:var(--gg-secondary-container)}
+.y{background:var(--gg-primary);color:var(--gg-on-primary)}
+
+/* 胶囊、筛选标签和按钮上的文字不能拖动选中；搜索结果照样可以选 */
+button { -webkit-user-select: none; user-select: none; }
+
+/* 随机入口只在没有搜索词和标签时出现。 */
+.random:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 36px);
+  min-height: var(--gg-btn-m);
+  margin: 20px 18px 4px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--gg-radius-block);
+  background: var(--gg-secondary-container);
+  color: var(--gg-on-secondary-container);
+  font: inherit;
+  font-size: var(--gg-font-body-l);
+  font-weight: var(--gg-weight-label);
+  letter-spacing: 0;
+  text-align: start;
+  cursor: pointer;
+}
+.random svg { flex: none; width: 22px; height: 22px; }
+.random svg:last-of-type { margin-inline-start: auto; width: 20px; height: 20px; }
+.random:not([hidden]):hover { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+
+/* 搜索示例与命中词。选中行仍用冷色，命中词用暖色。 */
+.examples:not([hidden]) { padding: 20px 18px; color: var(--gg-on-surface-variant); font-size: 14px; }
+/* 示例显示着的时候，「正在加载搜索索引…」放在「试试搜索」那一行的右边，不另占一行：不然示例会被往下挤，加载完又弹回来 */
+.a { position: relative; }
+.u:has(+ .examples:not([hidden])) { position: absolute; inset-inline-end: 18px; margin: 20px 0 0; padding: 0; line-height: 16px; }
+.examples h3 { margin: 0 0 12px; font-size: var(--gg-font-body-m); font-weight: var(--gg-weight-label); line-height: 16px; letter-spacing: 0; }
+.examples button { border: 0; font: inherit; letter-spacing: 0; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chips button {
+  padding: 0 clamp(10px, 3.6vw, 16px);
+  min-height: 40px;
+  border-radius: 20px;
+  background: var(--gg-surface-container-low);
+  color: var(--gg-on-surface-variant);
+  transition: border-radius var(--gg-motion-shape);
+}
+.chips button:active { border-radius: var(--gg-radius-s); }
+.chips button:is(:hover, :focus-visible) { background: color-mix(in srgb, currentcolor 8%, var(--gg-surface-container-low)); }
+/* 搜索技巧：左边写法、右边说明，整行可点。往两边各伸出 10px，文字才和上面的标题对齐 */
+.tips { margin: 0 -10px; }
+.tips button {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: none;
+  color: var(--gg-on-surface-variant);
+  text-align: start;
+}
+.tips b { color: var(--gg-on-surface); font-weight: 500; }
+.tips button:is(:hover, :focus-visible) { background: var(--gg-state-hover); }
+
+/* 底部的按键说明，只给用键盘和鼠标的宽屏看 */
+.keys { display: none; }
+@media (min-width: 741px) and (hover: hover) and (pointer: fine) {
+  .keys {
+    display: flex;
+    flex: none;
+    gap: 20px;
+    padding: 10px 18px;
+    border-top: 1px solid var(--gg-outline-variant);
+    color: var(--gg-on-surface-variant);
+    font-size: 12px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+.keys span { display: inline-flex; align-items: center; gap: 4px; }
+.keys kbd {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--gg-surface-container-highest);
+  color: var(--gg-on-surface);
+  font: inherit;
+  font-size: 11px;
+}
+/* 点一下空白处会让结果区获得焦点（tabindex="-1"），浏览器默认给它描一圈边 */
+.a:focus { outline: none; }
+.r button:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }
+.i mark { background: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); border-radius: 3px; }
+.i mark u { text-decoration: none; }
+[data-gg-reduce].r, [data-gg-reduce].r * { transition: none !important; }
+
+/* 彩蛋（search.js 的 EGGS）：结果区中央只有一句话。结果不足时的「浏览条目索引」链接共用链接样式。 */
+.u a { color: var(--gg-link); text-decoration: underline; text-underline-offset: .2em; border-radius: 4px; }
+.u a:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }
+.a.egg { display: grid; place-items: center; }
+.a.egg > :not(.u) { display: none; }
+.a.egg .u { margin: 0; padding: 18px; color: var(--gg-on-surface-variant); font-size: 16px; text-align: center; }
+
+/* 只搜某个板块：输入框前面的「人物 ×」，点一下改搜全站 */
+.c { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.c input { flex: 1; min-width: 0; }
+.scope:not([hidden]) {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--gg-secondary-container);
+  color: var(--gg-on-secondary-container);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.scope::after { content: "×" / ""; font-size: 18px; line-height: 1; }
+.scope:hover { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+
+/* 加载反馈：不定进度条（MD3 linear progress indicator）、骨架行、出错时的按钮 */
+.k { position: relative; }
+.bar { position: relative; height: 4px; border-radius: 2px; overflow: hidden; background: var(--gg-secondary-container); }
+.k > .bar { position: absolute; inset: auto 0 -1px; border-radius: 0; }
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--gg-primary);
+  animation: gg-bar 1.4s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.bar[hidden] { display: none; }
+@keyframes gg-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.f.busy { opacity: .5; transition: opacity .15s; }
+.skeleton { display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; }
+.skeleton i { height: 14px; border-radius: 7px; background: var(--gg-surface-container-highest); animation: gg-pulse 1.4s ease-in-out infinite; }
+.skeleton i:nth-child(1) { width: 40%; }
+.skeleton i:nth-child(2) { width: 25%; height: 10px; }
+.skeleton i:nth-child(3) { width: 90%; }
+@keyframes gg-pulse { 50% { opacity: .45; } }
+.next:not([hidden]) { padding: 8px 18px; color: var(--gg-on-surface-variant); font-size: 12px; }
+:is(.u, .next) button {
+  margin: 0 8px;
+  padding: 0 14px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--gg-secondary-container);
+  color: var(--gg-on-secondary-container);
+  font: inherit;
+  cursor: pointer;
+}
+:is(.u, .next) button:hover { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+/* 减少动态效果：进度条不来回跑，改成整条亮着 */
+[data-gg-reduce] :is(.bar::before, .skeleton i) { animation: none; }
+[data-gg-reduce] .bar::before { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .bar::before { width: 100%; } }

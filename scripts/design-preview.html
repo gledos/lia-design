@@ -92,6 +92,8 @@ small { display:block; color:var(--lia-on-surface-variant); }
 </section>
 <section id="notes"><div class="bar"><h2>脚注与段落</h2><div class="lia-group" role="group" aria-label="渲染器" data-size="small" id="renderer"><button aria-pressed="true">Python-Markdown</button><button aria-pressed="false">Remark</button></div></div>
 <div class="lia-prose" id="rendered"></div></section>
+<div class="lia-header-search"><button class="lia-search__button" data-finder-open>搜索文章</button></div>
+<dialog class="lia-finder" id="demo-finder" aria-label="站内搜索"></dialog>
 <section id="listing-example">
 <div class="lia-hero">
   <div class="lia-hero__text"><h1>板块目录</h1><p>首页和归档共用同一套文章列表。</p></div>
@@ -134,10 +136,15 @@ small { display:block; color:var(--lia-on-surface-variant); }
 <!-- backtop -->
 <!-- motion -->
 <!-- filters -->
+<!-- finder -->
 <!-- controls -->
 const get = id => document.getElementById(id);
 const pressed = (el, value) => el.setAttribute("aria-pressed", String(value));
 installMotion(document.body);
+installFinder(get("demo-finder"), [
+  { title: "Minecraft", href: "#actions", tags: ["游戏"], category: "作品", summary: "游戏记录" },
+  { title: "游戏工具", href: "#notes", tags: ["软件"], category: "技术", summary: "Minecraft 资料" }
+], ["Minecraft", "#游戏"]);
 installControls(document.body);
 document.querySelector(".lia-sort").onchange = e => {
   e.target.textContent = e.target.value === "asc" ? "最早优先" : "最新优先";

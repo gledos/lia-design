@@ -1,0 +1,42 @@
+/* -------------------- 顶栏按钮 --------------------
+   菜单、LOGO、阅读设置、窄窗口的搜索按钮：圆形，悬停叠 8% 的状态层（主题是变透明），按下有水波纹。
+   GitHub 仓库：图标和仓库名一起放进胶囊里。 */
+
+.md-header__button {
+    border-radius: 50%;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-header__button:hover,
+.md-header__button:focus-visible {
+    opacity: 1;
+    background-color: var(--gg-state-hover);
+}
+
+.md-header .md-source {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+    height: 2rem;
+    margin: .2rem 0;
+    padding-right: .8rem;
+    border-radius: 1rem;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-header .md-source:hover,
+.md-header .md-source:focus-visible {
+    opacity: 1;
+    background-color: var(--gg-state-hover);
+}
+
+.md-header .md-source__icon { height: 2rem; }
+.md-header .md-source__icon svg { margin-top: .4rem; }  /* 主题按 2.4rem 高的一栏留 .6rem，这里高 2rem */
+
+/* 主题的仓库名按外框宽度的百分比限宽，外框改成随内容伸缩后会互相卡住、被截短，改成固定上限 */
+.md-header .md-source__repository {
+    max-width: 10rem;
+    margin-left: 0;
+    padding-left: 0;
+}

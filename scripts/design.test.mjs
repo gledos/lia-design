@@ -9,7 +9,7 @@ const read = url => readFile(new URL(url, entry), "utf8");
 
 test("组件不依赖宿主主题，局部变量、图标和样式入口完整", async () => {
   const parts = [...(await read("index.css")).matchAll(/@import "(.+?)";/g)].map(m => m[1]);
-  assert.deepEqual(parts, ["./tokens.css", "./components.css", "./prose.css", "./page.css", "./listing.css", "./motion.css", "./controls.css"]);
+  assert.deepEqual(parts, ["./tokens.css", "./components.css", "./prose.css", "./page.css", "./listing.css", "./finder.css", "./motion.css", "./controls.css"]);
   const css = (await Promise.all(parts.map(read))).join("\n");
   assert.doesNotMatch(css, /--(?:gg|md)-|\.md-typeset|data-md-color/);
   const root = postcss.parse(css);
@@ -71,4 +71,16 @@ test("加载提示可延后、展开和主动隐藏，旧请求不会清除下�
   assert.equal(region.attrs.get("aria-busy"), "true");
   controller.abort();
   assert.equal(region.attrs.has("aria-busy"), false);
+});
+
+test("搜索复用 Wiki 的短语、标签和排除词语法", async () => {
+  const { createFinderIndex } = await import("@gledos/lia-design/finder");
+  const find = createFinderIndex([
+    { title: "记录", category: "工具", summary: "Game Boy", tags: ["软件"] },
+    { title: "Game Boy", category: "游戏", summary: "历史", tags: ["历史"] }
+  ]);
+  assert.equal(find("“game boy”").items[0].title, "Game Boy");
+  assert.deepEqual(find("＃软件 -历史").items.map(row => row.title), ["记录"]);
+  assert.equal(find('game -#软件').items.length, 1);
+  assert.equal(find('game -"Game Boy"').items.length, 0);
 });

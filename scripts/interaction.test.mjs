@@ -258,3 +258,36 @@ test("首页目录和条目清单响应宽度，整行和标签各自响应点�
   await row.locator(".lia-tag-chip").click();
   assert.equal(new URL(page.url()).hash, "#tabs");
 });
+
+test("站内搜索支持组合输入、键盘选项、回车跳转与焦点恢复", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  const opener = page.locator("[data-finder-open]");
+  const input = page.locator("#demo-finder input");
+  await opener.click();
+  await input.dispatchEvent("compositionstart");
+  await input.fill("mine");
+  assert.equal(await page.locator("#demo-finder .i").count(), 0);
+  await input.dispatchEvent("compositionend");
+  assert.equal(await page.locator("#demo-finder .i").count(), 2);
+  await input.press("Escape");
+  assert(await opener.evaluate(el => el === document.activeElement));
+  await page.keyboard.press("/");
+  await input.pressSequentially("s/f");
+  assert.equal(await input.inputValue(), "s/f");
+  await input.fill("Minecraft");
+  await input.press("ArrowDown");
+  await input.press("ArrowDown");
+  assert.equal(await input.getAttribute("aria-activedescendant"), "demo-finder-hits-1");
+  await input.press("Enter");
+  await page.waitForURL("**#notes");
+  assert(await input.isHidden());
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.keyboard.press("Control+k");
+  await page.locator("#demo-finder .chips button").last().click();
+  assert.equal(await page.locator("#demo-finder .i").count(), 1);
+  assert(await page.locator("#demo-finder .n").evaluate(el => el.clientWidth === 320 && el.scrollWidth === 320));
+});

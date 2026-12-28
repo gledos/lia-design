@@ -1,0 +1,61 @@
+/* Host structure for the Wiki's search styles, without its Shadow DOM. */
+.lia-design .lia-search__button, .lia-design .lia-header__button {
+  display:inline-flex; align-items:center; justify-content:center; position:relative;
+  color:var(--lia-on-surface-variant); border:0; text-decoration:none; cursor:pointer;
+}
+.lia-design .lia-header__button { background:none; width:var(--lia-btn-s); height:var(--lia-btn-s); flex:none; }
+.lia-design .lia-search__button { font-size:var(--lia-font-body-m); padding-right:calc(2.6 * var(--lia-unit)); }
+.lia-design .lia-search__button::after { position:absolute; }
+.lia-design .lia-search__button svg { position:absolute; left:calc(.7 * var(--lia-unit)); }
+.lia-design :is(.lia-search__button,.lia-header__button) svg { width:var(--lia-unit); height:var(--lia-unit); }
+.lia-design .lia-header-search { display:none; }
+@media (min-width:60em) {
+  .lia-design .lia-header-search { display:block; }
+  .lia-design .lia-header__button[data-finder-open] { display:none; }
+}
+.lia-design:has(.lia-finder[open]) { overflow:hidden; }
+.lia-design .lia-finder {
+  width:min(720px,100%); height:70vh; max-width:100%; max-height:100dvh; margin:auto;
+  padding:0; border:none; background:transparent; color:var(--lia-on-surface);
+  overflow:visible; font:1rem/1.5 system-ui,sans-serif;
+}
+.lia-design .lia-finder::backdrop { background:rgb(0 0 0 / .4); backdrop-filter:blur(8px); }
+.lia-design .lia-finder .n { display:flex; height:100%; overflow:hidden; }
+.lia-design .lia-finder .w { flex:1; display:flex; min-width:0; flex-direction:column; }
+.lia-design .lia-finder .k { display:flex; flex:none; gap:6px; border-bottom:1px solid; }
+.lia-design .lia-finder .c { flex:1; }
+.lia-design .lia-finder .c input {
+  background:none; border:none; outline:none; width:100%; font:inherit; padding:0;
+}
+.lia-design .lia-finder .e {
+  position:relative; isolation:isolate; flex:none; display:grid; place-items:center;
+  width:36px; height:36px; padding:0; background:none; border:0; cursor:pointer;
+}
+.lia-design .lia-finder :is(.e,.i)::before {
+  content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .125s;
+}
+.lia-design .lia-finder :is(.e:hover,.i:hover,.i.B,.i:focus-visible)::before { opacity:1; }
+.lia-design .lia-finder .a { flex:1; overflow:auto; overscroll-behavior:contain; }
+.lia-design .lia-finder .u { font-size:12px; color:var(--lia-on-surface-variant); margin:12px 18px 6px; }
+.lia-design .lia-finder .f { margin:0 8px 8px; }
+.lia-design .lia-finder .i {
+  display:flex; flex-direction:column; position:relative; isolation:isolate; padding:8px 10px;
+  gap:4px; text-decoration:none; color:inherit; overflow-wrap:anywhere; font-size:14px;
+}
+.lia-design .lia-finder .l { color:var(--lia-on-surface-variant); font-size:12px; }
+.lia-design .lia-finder .p { font-size:13px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+.lia-design .lia-finder .random { text-decoration:none; box-sizing:border-box; }
+.lia-design .lia-finder :is(.random,.chips button) { position:relative; --lia-state-color:currentColor; }
+.lia-design .lia-finder .i { --lia-state-color:currentColor; }
+@media (max-width:740px) {
+  .lia-design .lia-finder { width:100%; height:100dvh; }
+  .lia-design .lia-finder .n { padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom); box-sizing:border-box; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lia-design:not([data-reduce-motion]) .lia-finder[open] .n { animation:lia-finder-in .25s cubic-bezier(.16,1,.3,1); }
+}
+@keyframes lia-finder-in { from { opacity:0; transform:scale(1.1); } }
+.lia-design[data-reduce-motion] .lia-finder *::before { transition:none; animation:none; }
+@media (prefers-reduced-motion:reduce) {
+  .lia-design .lia-finder *, .lia-design .lia-finder *::before { transition:none !important; animation:none !important; }
+}

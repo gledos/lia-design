@@ -52,7 +52,7 @@ export function installMotion(root) {
     if (host?.closest(".lia-design") !== root) return;
     if (host.matches(".lia-post, .lia-post h3 a")) return host.closest(".lia-post");
     if (host.matches(".lia-directory li a")) return host;
-    if (!host?.matches(".lia-btn,.lia-icon-btn,.lia-group > button,.lia-chip,.lia-row,.lia-card,.lia-tag-chip,.lia-assist-chip,.lia-social__link,.lia-path__link,.lia-top") ||
+    if (!host?.matches(".lia-btn,.lia-icon-btn,.lia-group > button,.lia-chip,.lia-row,.lia-card,.lia-tag-chip,.lia-assist-chip,.lia-social__link,.lia-path__link,.lia-top,.lia-header__button,.lia-search__button,.lia-finder :is(.i,.e,.random,.chips button)") ||
         host.matches(":disabled,[aria-disabled=true]")) return;
     return host;
   }
