@@ -1,6 +1,6 @@
 {
   "name": "@gledos/lia-design",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -8,6 +8,7 @@
     "./tokens.css": "./tokens.css",
     "./components.css": "./components.css",
     "./back-top": "./ggame/back-top.js",
+    "./listing.css": "./listing.css",
     "./page.css": "./page.css",
     "./prose.css": "./prose.css",
     "./motion.css": "./motion.css",

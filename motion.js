@@ -48,9 +48,12 @@ export function installMotion(root) {
   let held;
 
   function control(target) {
-    const host = target.closest("a[href],button");
+    const host = target.closest("a[href],button,.lia-post");
+    if (host?.closest(".lia-design") !== root) return;
+    if (host.matches(".lia-post, .lia-post h3 a")) return host.closest(".lia-post");
+    if (host.matches(".lia-directory li a")) return host;
     if (!host?.matches(".lia-btn,.lia-icon-btn,.lia-group > button,.lia-chip,.lia-row,.lia-card,.lia-tag-chip,.lia-assist-chip,.lia-social__link,.lia-path__link,.lia-top") ||
-        host.closest(".lia-design") !== root || host.matches(":disabled,[aria-disabled=true]")) return;
+        host.matches(":disabled,[aria-disabled=true]")) return;
     return host;
   }
 
@@ -147,7 +150,7 @@ export function installMotion(root) {
     if (press?.key === event.key) finish();
   }, { ...options, capture: true });
   root.addEventListener("focusout", event => {
-    if (press?.key && press.host === event.target) finish(true);
+    if (press?.key && press.host.contains(event.target)) finish(true);
   }, options);
   root.addEventListener("dragstart", cancelAll, options);
   win.addEventListener("blur", cancelAll, options);

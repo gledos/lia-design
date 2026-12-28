@@ -53,6 +53,7 @@ import "@gledos/lia-design";
 | 交互卡片 | 给整块可点击的链接或按钮加 `.lia-card`，宿主负责布局、初始圆角和 `--lia-card-fill` 底色，组件负责悬停、焦点、按压与波纹。卡片内避免嵌套按钮 |
 | 搜索框 | `.lia-search > input[type=search]`，搜索逻辑由宿主提供 |
 | 图形 | `.lia-badge` 支持 works、actors、control、sources，缺省为圆形 |
+| 首页与清单 | 横幅、搜索栏、板块目录、带图标的文章行和可独立跳转的标签，见[同步说明](docs/design-sharing.md) |
 | 页面 | 面包屑、标题与标签、文末日期、回到顶部、页脚，见[页面组件](docs/design-sharing.md) |
 | 正文 | `.lia-prose` 从 [ggame 原生规则](ggame/) 生成，包含链接、提示框、代码、表格、脚注、引用与图片、任务清单和选项卡，见[同步说明](docs/design-sharing.md) |
 | 加载 | 空的 `span.lia-loader` 和 `span.lia-wave`。由宿主控制显示时机并提供 role=status 和文字 |

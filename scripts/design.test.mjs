@@ -9,7 +9,7 @@ const read = url => readFile(new URL(url, entry), "utf8");
 
 test("组件不依赖宿主主题，局部变量、图标和样式入口完整", async () => {
   const parts = [...(await read("index.css")).matchAll(/@import "(.+?)";/g)].map(m => m[1]);
-  assert.deepEqual(parts, ["./tokens.css", "./components.css", "./prose.css", "./page.css", "./motion.css", "./controls.css"]);
+  assert.deepEqual(parts, ["./tokens.css", "./components.css", "./prose.css", "./page.css", "./listing.css", "./motion.css", "./controls.css"]);
   const css = (await Promise.all(parts.map(read))).join("\n");
   assert.doesNotMatch(css, /--(?:gg|md)-|\.md-typeset|data-md-color/);
   const root = postcss.parse(css);
@@ -38,7 +38,7 @@ test("静态导出内嵌图形，脚本没有框架依赖", async () => {
   const { assets } = await import("./design-assets.mjs");
   const css = assets["lia-design.css"];
   assert.doesNotMatch(css, /@import|url\("\.\//);
-  assert.equal(css.match(/data:image\/svg\+xml/g).length, 13);
+  assert.equal(css.match(/data:image\/svg\+xml/g).length, 17);
   assert.doesNotMatch(assets["motion.js"], /^import /m);
   assert.match(assets["loading-Apache-2.0.txt"], /Apache License/);
 });

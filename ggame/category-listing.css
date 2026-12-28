@@ -1,0 +1,224 @@
+/* 条目列表（extensions/category_listing.py 生成）：首页的「最近更新」和各板块首页的条目列表共用。
+   MD3 列表：整行可点，行末有 › 箭头；标题是链接色；手机一列，平板和电脑两列。 */
+
+/* 和下面的内容（脚注等）隔开；切页时滚到列表顶部，留出页头的高度 */
+.md-typeset .category-listing {
+    margin-bottom: var(--gg-space-section);
+    scroll-margin-top: 3.6rem;
+}
+
+/* 条目放在一块浅色大圆角面板里 */
+.category-listing [data-blog-page]:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gg-list-gap) var(--gg-list-pad);
+    padding: var(--gg-list-pad);
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
+}
+
+@media screen and (max-width: 44.984375em) {
+    .category-listing [data-blog-page]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.category-listing .blog-post {
+    min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    padding: .6rem var(--gg-list-pad-end) .6rem var(--gg-list-pad-start);
+    border-radius: var(--gg-list-radius);
+    background: var(--gg-chevron) no-repeat var(--gg-list-chevron);
+    overflow-wrap: anywhere;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.category-listing .blog-post:has(h3 a:hover),
+.category-listing .blog-post:focus-within {
+    background-color: var(--gg-state-hover);
+}
+
+.category-listing .gg-entry__body {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.category-listing .post-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 .6rem;
+    font-size: var(--gg-font-label-m);
+    line-height: 1.4;
+    font-weight: var(--gg-weight-label);
+    letter-spacing: .02em;
+    color: var(--gg-ink, var(--gg-on-surface-variant));
+}
+
+.category-listing .post-section time {
+    color: var(--gg-on-surface-variant);
+    font-variant-numeric: tabular-nums;
+}
+
+.category-listing .blog-post h3 {
+    margin: 0;
+    font-size: var(--gg-font-body-l);
+    line-height: 1.5;
+    font-weight: var(--gg-weight-title);
+}
+
+.category-listing .blog-post h3 a {
+    color: var(--md-typeset-a-color);
+    text-decoration: none;
+}
+
+/* 整行可点：标题链接铺满整行 */
+.category-listing .blog-post h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* external_link_icon.css 给所有 href 含「/」的链接的 ::after 设了 height: 1em，
+       会把这层整行可点的覆盖层压成一行高（首页和子文件夹条目的链接都含「/」） */
+    width: auto;
+    height: auto;
+    overflow: visible;
+}
+
+.category-listing .blog-post p {
+    margin: 0;
+    font-size: var(--gg-font-body-m);
+    line-height: 1.6;
+    color: var(--gg-on-surface-variant);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.category-listing .blog-post p:empty,
+.category-listing .post-tags:empty { display: none; }
+
+/* 标签（样式在 md3.css 的 .gg-tag-chip）：浮在整行链接上面，可以单独点 */
+.category-listing .post-tags:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: .3rem;
+}
+
+.category-listing .post-tags a {
+    position: relative;
+    z-index: 1;
+    text-decoration: none;
+}
+
+/* -------------------- 板块首页（.gg-listing）：第一屏、排序、标签筛选、显示更多 -------------------- */
+
+/* 标题：前面是和主页同款的板块图标。没有 .gg-section-top 的页面不显示 */
+.md-typeset .gg-section-icon { display: none; }
+article:has(> .gg-section-top) > h1 {
+    --gg-list-icon: 1.6em;
+    --gg-list-icon-glyph: .9em;
+    display: flex;
+    align-items: center;
+    gap: .4em;
+    margin-bottom: .8rem;
+}
+article:has(> .gg-section-top) > h1 > .gg-section-icon { display: grid; }
+
+/* 板块首页的标签只对应里面个别小节，放在标题下没有帮助，不显示。仍留在 HTML 里：标签页和搜索的标签筛选要用 */
+.md-content article:has(> .gg-section-top) > .md-tags { display: none; }
+
+/* 介绍：标题和搜索栏之间的段落 */
+article:has(> .gg-section-top) > p:has(~ .gg-section-top) { margin: 0 0 .5rem; color: var(--gg-on-surface-variant); }
+
+/* 搜索栏，只搜本板块（js/search.js） */
+.md-typeset .gg-section-top { margin: 1.2rem 0 0; }
+.md-typeset .gg-section-top .gg-searchbar { --gg-search-surface: var(--gg-surface-container-highest); max-width: none; }
+
+/* 跳到清单后面各小节的按钮，在「条目清单」标题的右边（.gg-section-head 在 home.css） */
+.md-typeset .gg-section-jumps { display: flex; flex-wrap: wrap; gap: .4rem; }
+.md-typeset .gg-jump { padding: 0 .6rem 0 .8rem; }
+.md-typeset .gg-jump .gg-sort-arrow { margin-left: 0; }
+.md-typeset .gg-section-top ~ .gg-section-head { margin-inline: 0; }
+.md-typeset .gg-section-top + h2 { margin-top: var(--gg-space-section); margin-bottom: .6rem; }
+
+/* 第 20 篇之后先藏起来，点「显示更多」再出现。脚本第一次改动清单时去掉 data-gg-initial，改用 hidden。
+   存档里没有脚本可用，全部显示。 */
+html:not([data-gg-archive]) .gg-listing[data-gg-initial] .blog-post:nth-child(n + 21),
+.category-listing .blog-post[hidden] { display: none; }
+
+/* 禁用脚本时：显示全部条目，藏起不起作用的按钮。不能写成 <noscript><style>：主题换页时用 DOMParser 解析新页面，
+   里面的样式会变成真的样式；也不能用 html.no-js：它在页面末尾才去掉，加载时会先显示全部再收起。 */
+@media (scripting: none) {
+    html .gg-listing[data-gg-initial] .blog-post:nth-child(n) { display: flex !important; }
+    .md-typeset .gg-listing :is(.gg-listing__tools, .gg-listing__more) { display: none; }
+}
+
+.md-typeset .gg-listing__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .6rem;
+    margin-bottom: .6rem;
+}
+
+.md-typeset .gg-listing__count {
+    margin-left: auto;
+    padding-right: .4rem;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-body-m);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 手机上收紧一点，篇数能和按钮排在一行 */
+@media screen and (max-width: 44.984375em) {
+    .md-typeset .gg-listing__tools { gap: .4rem .3rem; }
+    .md-typeset .gg-listing__tools .gg-button-group button { padding: 0 .6rem; }
+    .md-typeset .gg-listing__tools .gg-listing__filter-btn { padding: 0 .6rem 0 .5rem; }
+}
+
+/* 「标签」按钮：点了展开下面的筛选标签；选了标签后显示选了几个 */
+.md-typeset .gg-listing__filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    height: var(--gg-btn-s);
+    padding: 0 .9rem 0 .7rem;
+    border: 0;
+    border-radius: calc(var(--gg-btn-s) / 2);
+    --gg-fill: var(--gg-surface-container-highest);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface-variant);
+    font: inherit;
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    cursor: pointer;
+    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
+}
+
+.md-typeset .gg-listing__filter-btn svg { width: 1rem; height: 1rem; fill: currentcolor; }
+.md-typeset .gg-listing__filter-btn:hover { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
+.md-typeset .gg-listing__filter-btn[aria-expanded=true] { --gg-fill: var(--gg-secondary-container); color: var(--gg-on-secondary-container); }
+
+.md-typeset .gg-listing__chosen:not([hidden]) {
+    min-width: 1rem;
+    padding: 0 .25rem;
+    box-sizing: border-box;
+    border-radius: .5rem;
+    background: var(--gg-primary);
+    color: var(--gg-on-primary);
+    font-size: var(--gg-font-label-m);
+    line-height: 1rem;
+    text-align: center;
+}
+
+/* 展开动画是 settings.css 的 .gg-expand；间距放在里面，收起时不占地方 */
+.md-typeset .gg-listing__filter .gg-tags__chips { margin: 0; padding: .2rem .2rem .8rem; }
+.md-typeset .gg-listing__filter .gg-text-btn { margin-bottom: .6rem; }
+
+.md-typeset .gg-listing__more:not([hidden]) { display: flex; margin: .8rem auto 0; padding: 0 1.4rem; border: 0; font-family: inherit; cursor: pointer; }

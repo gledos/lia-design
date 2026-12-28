@@ -232,3 +232,29 @@ test("回顶使用 ggame 的滚动曲线，减少动效时立即完成", async t
     return scrollY;
   }), 0);
 });
+
+test("首页目录和条目清单响应宽度，整行和标签各自响应点击", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  const sample = page.locator("#listing-example");
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const cols = selector => sample.locator(selector).evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+    assert.equal(await cols(".lia-groups"), width < 720 ? 2 : 4);
+    assert.equal(await cols("[data-blog-page]"), width < 720 ? 1 : 2);
+    assert(await sample.evaluate(el => el.scrollWidth <= el.clientWidth));
+  }
+  const row = sample.locator(".lia-post").first();
+  await row.scrollIntoViewIfNeeded();
+  const box = await row.boundingBox();
+  await page.mouse.move(box.x + box.width - 18, box.y + 25);
+  await page.mouse.down();
+  await row.locator(":scope > .lia-ripple").waitFor({ state: "attached" });
+  await page.mouse.up();
+  await page.waitForURL("**#notes");
+  await row.locator(".lia-tag-chip").click();
+  assert.equal(new URL(page.url()).hash, "#tabs");
+});

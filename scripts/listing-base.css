@@ -1,0 +1,36 @@
+/* Layout supplied by the host theme in the Wiki. */
+.lia-design .lia-hero__art {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.lia-design .lia-hero__art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--lia-primary-container);
+  mask: url("./shapes/hero.svg") center / contain no-repeat;
+}
+.lia-design .lia-hero__art > svg { fill: var(--lia-primary); }
+.lia-design .lia-entry__icon svg { fill: currentColor; }
+.lia-design .lia-section-head h2 { font-size: 1.45em; font-weight: var(--lia-weight-title); line-height: 1.4; }
+.lia-design :is(.lia-directory li a,.lia-post) {
+  position: relative;
+  isolation: isolate;
+  --lia-state-color: currentColor;
+  -webkit-tap-highlight-color: transparent;
+}
+.lia-design .lia-category-listing .lia-post h3 a:focus-visible { outline: none; }
+.lia-design .lia-category-listing .lia-post:has(h3 a:focus-visible) {
+  outline: var(--lia-focus-ring);
+  outline-offset: -2px;
+}
+.lia-design .lia-category-listing .lia-post[data-lia-pressed],
+.lia-design .lia-directory li a[data-lia-pressed] { background-color: color-mix(in srgb, currentcolor 14%, transparent); }
+.lia-design[data-reduce-motion] :is(.lia-directory li a,.lia-post,.lia-searchbar,.lia-listing__filter-btn) { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .lia-design :is(.lia-directory li a,.lia-post,.lia-searchbar,.lia-listing__filter-btn) { transition: none !important; }
+}

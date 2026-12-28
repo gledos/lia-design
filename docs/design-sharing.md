@@ -2,9 +2,17 @@
 
 第二阶段基于 ggame 的 `fa3ec611afd29553be745c6f5c95e1308ac2de74`。共享样式和交互在本仓库维护。博客锁定 GitHub 提交，ggame 的正文通过本地副本接入，其余组件仍由站点维护。
 
+## 第八阶段的首页、板块与文章列表
+
+ggame/home.css 和 ggame/category-listing.css 保持独立文件，和 section-icons.css、searchbar.css 一起生成 listing.css。同步时复制 dist/ggame/ 的全部 CSS 到 Wiki 的 vendor/lia-design/。前两份按原文件名发布，后两份按原顺序装入 md3.css。构建后检查首页、板块和标签页，并确认 CSS 中的形状地址和源码链接。主页波浪图形取自原首页 SVG，宿主在 .lia-hero__art 内放自己的图标。
+
+博客使用 .lia-hero、.lia-searchbar、.lia-groups、.lia-directory 和 .lia-category-listing。目录颜色与形状使用 lia-group-works、lia-group-actors、lia-group-control、lia-group-sources。文章行用 .lia-post 和 data-lia-group，标题链接必须在 h3 里，整行命中区域由链接的伪元素提供。标签链接放在同级 .lia-post-tags 中，避免嵌套链接。完整示例见 scripts/design-preview.html。
+
+数据、筛选与分页由宿主管理。仅在接入显示更多逻辑后使用 data-lia-initial。首页默认展示最近八条，完整清单保留所有可访问的链接。验证窄屏双列目录、单列清单、桌面四列目录、双列清单以及焦点和标签点击。
+
 ## 第七阶段的页面组件
 
-原生文件与正文规则一起保存在 ggame/。tags、heading、path、dates、top、footer 对应标签、标题布局、面包屑、日期、回顶按钮和页脚。构建时从这六组生成 page.css，scripts/page-base.css 只补充没有 Zensical 时缺少的默认布局。npm test 会检查两份生成文件与十四组源文件的对应关系。
+原生文件与正文规则一起保存在 ggame/。tags、heading、path、dates、top、footer 对应标签、标题布局、面包屑、日期、回顶按钮和页脚。构建时从这六组生成 page.css，scripts/page-base.css 只补充没有 Zensical 时缺少的默认布局。npm test 会检查三份生成文件与十八组源文件的对应关系。
 
 Wiki 将 dist/ggame/*.css 复制到 vendor/lia-design/，另将 dist/ggame/back-top.js 复制到 docs/js/back-top.js，保持加载地址不变。CSS 的对应标记仍在 docs/css/md3.css。同步后确认正文、文章导航、标签页、页脚和回顶。回退时同步回退脚本、样式与标记。
 

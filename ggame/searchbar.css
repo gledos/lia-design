@@ -1,0 +1,61 @@
+/* 搜索栏（MD3 search bar）：首页的搜索按钮和标签页的筛选框共用。
+   胶囊形；亮色是白底，暗色是比周围亮一级的底色；左边放大镜，右边可放快捷键提示。 */
+.md-typeset .gg-searchbar {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 28rem;
+    height: var(--gg-btn-m);
+    margin: 0;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: calc(var(--gg-btn-m) / 2);
+    --gg-fill: var(--gg-search-surface);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface-variant);
+    font: inherit;
+    font-size: var(--gg-font-body-l);
+    text-align: left;
+    cursor: text;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-searchbar:hover { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
+.md-typeset .gg-searchbar:is(:focus-visible, :focus-within) { outline: var(--gg-focus-ring); outline-offset: 2px; }
+.md-typeset .gg-searchbar input:focus-visible { outline: 0; } /* 焦点框画在外面的搜索栏上 */
+.md-typeset .gg-searchbar svg { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentcolor; stroke-width: 2.2; stroke-linecap: round; }
+.md-typeset .gg-searchbar > span { flex: 1; min-width: 0; }
+
+.md-typeset .gg-searchbar input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--gg-on-surface);
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.md-typeset .gg-searchbar input::placeholder { color: var(--gg-on-surface-variant); opacity: 1; }
+
+.md-typeset .gg-searchbar kbd {
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 .35rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-s);
+    box-shadow: none;
+    background: transparent;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-label-m);
+}
