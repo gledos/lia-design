@@ -1,0 +1,33 @@
+{
+  "name": "@gledos/lia-design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.css",
+    "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css",
+    "./prose.css": "./prose.css",
+    "./motion.css": "./motion.css",
+    "./motion": "./motion.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gledos/lia-design.git"
+  },
+  "scripts": {
+    "test": "node --test scripts/design.test.mjs",
+    "preview": "node scripts/preview-design.mjs",
+    "build": "node scripts/export-design.mjs && npm run preview"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.25"
+  },
+  "files": [
+    "*.css",
+    "motion.js",
+    "motion.d.ts",
+    "shapes",
+    "loading-Apache-2.0.txt"
+  ]
+}

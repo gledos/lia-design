@@ -1,0 +1,88 @@
+/*! Adapted from ggame transition.css and ripple.css. See loading-Apache-2.0.txt. */
+.lia-design .lia-loader {
+  --lia-spring: cubic-bezier(.34, 1.36, .64, 1);
+  display: inline-block;
+  width: calc(4 * var(--lia-unit));
+  aspect-ratio: 1;
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  .lia-design .lia-loader {
+    --lia-spring: linear(0,.087,.283,.51,.719,.884,.998,1.064,1.092,1.093,1.079,1.058,1.037,1.019,1.005,.997,.992,.991,.992,.993,1);
+  }
+}
+.lia-design .lia-loader::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--lia-primary);
+  clip-path: circle(36%);
+}
+.lia-design .lia-wave { display: block; height: 12px; overflow: hidden; color: var(--lia-primary); }
+.lia-design .lia-wave::before {
+  content: "";
+  display: block;
+  height: 100%;
+  margin-left: -32px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M-16 6Q-8 12 0 6T16 6 32 6 48 6' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") 0 0 / 32px 12px repeat-x;
+}
+.lia-design .lia-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lia-design .lia-ripple::before {
+  content: "";
+  position: absolute;
+  width: var(--lia-diameter);
+  aspect-ratio: 1;
+  left: var(--lia-x);
+  top: var(--lia-y);
+  background: radial-gradient(closest-side, currentColor 75%, transparent);
+  opacity: .12;
+  animation: lia-grow .45s cubic-bezier(.2, 0, 0, 1) both;
+}
+@keyframes lia-grow {
+  from { transform: translate(-50%, -50%) scale(0); }
+  to { transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes lia-focus-ring { 25% { outline-width: 6px; } }
+@keyframes lia-wave { to { transform: translateX(32px); } }
+@keyframes lia-turn { to { transform: rotate(1turn); } }
+@keyframes lia-kick {
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes lia-tint {
+  0%, 100% { background: light-dark(#4574c4,#a8c8ff); }
+  25% { background: light-dark(#b65fa6,#f2a9e2); }
+  50% { background: light-dark(#2f9484,#7fd6c5); }
+  75% { background: light-dark(#d07a1f,#ffb86b); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lia-design:not([data-reduce-motion]) .lia-loader { animation: lia-turn 4680ms linear infinite; }
+  .lia-design:not([data-reduce-motion]) .lia-loader::before {
+    animation: lia-kick 2600ms infinite, lia-morph 4550ms infinite, lia-tint 2600ms infinite;
+    animation-timing-function: var(--lia-spring);
+  }
+  .lia-design:not([data-reduce-motion]) .lia-wave::before { animation: lia-wave 1.6s linear infinite; }
+  .lia-design:not([data-reduce-motion]) :focus-visible { animation: var(--lia-focus-anim); }
+}
+.lia-design[data-reduce-motion] :is(.lia-btn,.lia-chip,.lia-icon-btn,.lia-row,.lia-group > button,.tabbed-set > label) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lia-design :is(.lia-btn,.lia-chip,.lia-icon-btn,.lia-row,.lia-group > button,.tabbed-set > label) { transition: none; }
+}
+@media (forced-colors: active) {
+  .lia-design .lia-loader::before, .lia-design .lia-wave::before { background: CanvasText !important; forced-color-adjust: none; }
+  .lia-design [aria-pressed=true] { outline: 2px solid Highlight; }
+}
+.lia-design[data-reduce-motion] .lia-ripple { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lia-design .lia-ripple { display: none; }
+}

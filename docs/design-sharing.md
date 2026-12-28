@@ -1,0 +1,64 @@
+# 从 ggame 到 Lia Design
+
+第二阶段基于 ggame 的 `fa3ec611afd29553be745c6f5c95e1308ac2de74`。共享样式和交互在本仓库维护。博客锁定 GitHub 提交，ggame 暂时保留自己的实现。
+
+## 来源和改动
+
+| ggame 源文件 | Lia Design | 保留和调整 |
+| --- | --- | --- |
+| docs/css/md3.css 的 :root 和 slate | tokens.css | 通过脚本提取 63 项变量。--gg- 改为 --lia-，亮暗值合并到 light-dark()。勾和箭头三个图标变量留给宿主 |
+| docs/css/md3.css 的按钮、标签、搜索栏、状态层、分段列表 | components.css | 去掉 .md-typeset 前缀，限定在 .lia-design 下。分组用原生按钮，列表用真实链接 |
+| docs/css/shapes/ 下的 works、control、sources | shapes/ | 原样保存 SVG，静态导出时内嵌。actors 使用 30% 圆角 |
+| docs/css/md3.css 的提示框、脚注和选项卡 | prose.css | 同时支持 .footnote 与 .footnotes，保留原有引用、返回链接、标题与评论 ID |
+| docs/js/ripple.js、docs/css/ripple.css | motion.js、motion.css | 指针按下扩散、触屏延迟、取消和释放，监听器可卸载 |
+| docs/js/transition.js、docs/css/transition.css、md3.css 的波浪滑块 | motion.js、motion.css | 复用七种形状、四种颜色和弹簧节奏。波浪可独立使用。保留 loading-Apache-2.0.txt，随静态文件分发 |
+
+导航、页面切换、搜索数据、阅读设置存储、Wiki 的涂黑转场与博客封面由各站负责。灯箱和播放器尚未提取。两站的 Markdown 解析器独立选择。
+
+## 同步上游改动
+
+先查看 ggame 自上述提交以来的目标文件差异。在本仓库根目录执行以下命令，路径按实际签出替换。只有手动比对时需要另一份签出。
+
+```sh
+mkdir -p dist
+node scripts/extract-design.mjs ../ggame/docs/css/md3.css > dist/tokens.next.css
+diff -u tokens.css dist/tokens.next.css
+```
+
+确认差异后再替换 tokens.css。脚本只读两组变量，组件选择器、动效、图形与许可需要按表单独检查。不要把整份 md3.css 覆盖到共享层。新增变量若依赖 Wiki 的类名、图标或 --md-*，先在宿主完成映射。更新来源提交号，运行 npm test 和 npm run build，再核对 320px、390px 和桌面宽度下的键盘焦点、明暗配色、减少动效、长标题、重复脚注和选项卡。
+
+## 让 ggame 分步接入
+
+1. 在本仓库运行 `npm run build`。把 dist/lia-design/ 下的三个文件作为同一版本保存在 ggame 的静态资源目录，记录来源版本。用本地文件加载，不需要让 Zensical 通过 npm 构建。首次只在组件示例区域启用。
+2. 为示例容器添加 `lia-design`。ggame 默认根字号为 20px，将 `--lia-unit` 设为 `1rem`。将主题和减少动效设置同步到容器。下面的例子适用于主题属性在外层的情况。
+3. 先迁移没有脚本的组件。连接按钮沿用原生 aria 状态。替换一个组件后删除它旧的样式和水波纹绑定，避免两次触发。保留旧版样式包便于回退。
+4. ggame 使用 alternate_style=true，选项卡标签与正文分开。保留 Zensical 的切换逻辑，单独为 .tabbed-labels 适配视觉。博客采用相邻的 input、label、面板结构。不能用第几个子元素推测另一站的标签关系。
+
+```css
+/* 放在共享 CSS 后面 */
+[data-md-color-scheme] .lia-design { --lia-unit: 1rem; color-scheme: light; }
+[data-md-color-scheme=slate] .lia-design { color-scheme: dark; }
+```
+
+```js
+// root 为组件容器。首次进入和阅读设置改变时调用。
+function syncMotion(root) {
+  root.toggleAttribute("data-reduce-motion", document.documentElement.hasAttribute("data-gg-reduce"));
+}
+```
+
+回退时同时还原样式、动效脚本和对应标记。独立版本不需要重写 Markdown 或改网址。
+
+## 哪些部分先独立维护
+
+在 ggame 的组件示例页试用同一份导出物。第一组试用对象是按钮组、交互卡片和波纹。两边共用一个组件预览，至少验证普通点击、长按、触屏滚动取消、键盘焦点和减少动效。博客的分类、封面、文章路径、XHR 与 Wiki 的栏目、别名和导航继续由各站负责。
+
+文章卡片可以用来判断边界。博客的 `.entry` 决定缩略图、标题和箭头的位置，`.lia-card` 统一处理按下时的表面颜色、收缩、圆角和波纹。ggame 试用时选一个整行都是链接的组件，先移除这行原来的波纹绑定。带多个独立链接的条目应只给各个操作目标反馈。
+
+### 开源实现参考
+
+- [M3E](https://github.com/matraic/m3e) 使用 MIT 许可。优先对照它的 Web Components，评估哪些交互能用原生元素与 CSS 实现。
+- [Material Web Ripple](https://github.com/material-components/material-web/blob/main/docs/components/ripple.md) 使用 Apache-2.0 许可。参考交互目标与波纹的绑定方式，尤其是触屏取消和禁用状态。
+- [Material Components Android Motion](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) 可用来比较弹簧运动参数。浏览器实现仍需按输入设备和帧率验证。
+
+引入第三方代码前记录原始仓库、版本、文件路径和修改范围。保留适用的许可、版权声明和 NOTICE，并确认静态导出物包含所需声明。此次卡片改动沿用现有 Lia Design，没有新增第三方组件依赖。

@@ -1,0 +1,106 @@
+.lia-design .lia-prose { line-height: 1.8; overflow-wrap: anywhere; }
+.lia-design .lia-prose a { color: var(--lia-link); text-underline-offset: .15em; }
+.lia-design .lia-prose :is(img, video) { max-width: 100%; height: auto; }
+.lia-design .lia-prose pre { overflow: auto; border-radius: var(--lia-radius-block); padding: 1em; }
+.lia-design .lia-prose :is(.admonition, details) {
+  --lia-callout: var(--lia-primary);
+  margin: 1em 0;
+  padding: 1em 1.3em;
+  background: color-mix(in srgb, var(--lia-callout) 10%, var(--lia-surface));
+  border-radius: var(--lia-radius-callout);
+  font-size: var(--lia-font-body-m);
+}
+.lia-design .lia-prose :is(.admonition, details):is(.tip,.success,.hint,.check,.done) {
+  --lia-callout: light-dark(#2e6b46, #94d5a8);
+}
+.lia-design .lia-prose :is(.admonition, details):is(.warning,.question,.example,.caution,.attention,.help,.faq) {
+  --lia-callout: light-dark(#8a5a00, #f2be6b);
+}
+.lia-design .lia-prose :is(.admonition, details):is(.danger,.failure,.bug,.error,.fail,.missing) {
+  --lia-callout: var(--lia-error);
+}
+.lia-design .lia-prose :is(.admonition, details).rule { --lia-callout: light-dark(#9c4060, #ffb1c6); }
+.lia-design .lia-prose :is(.admonition, details):is(.quote,.cite) {
+  --lia-callout: var(--lia-on-surface-variant);
+  background: var(--lia-surface-container-low);
+}
+.lia-design .lia-prose :is(.admonition-title, summary) {
+  margin: 0;
+  color: var(--lia-callout);
+  font-weight: var(--lia-weight-title);
+}
+.lia-design .lia-prose summary { cursor: pointer; }
+.lia-design .lia-prose :is(.admonition, details) > :last-child { margin-bottom: 0; }
+
+/* PyMdown adjacent markup. Do not hide panels in Zensical's alternate layout. */
+.lia-design .lia-prose .tabbed-set:has(> input + label) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lia-list-gap);
+}
+.lia-design .lia-prose .tabbed-set > input:has(+ label) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.lia-design .lia-prose .tabbed-set > input + label {
+  cursor: pointer;
+  padding: .5em 1.1em;
+  background: var(--lia-surface-container-highest);
+  border-radius: var(--lia-radius-s);
+  transition: border-radius var(--lia-motion-shape);
+}
+.lia-design .lia-prose .tabbed-set > input:checked + label {
+  border-radius: var(--lia-unit);
+  color: var(--lia-on-primary);
+  background: var(--lia-primary);
+}
+.lia-design .lia-prose .tabbed-set > input:focus-visible + label { outline: var(--lia-focus-ring); }
+.lia-design .lia-prose .tabbed-set > input + label + .tabbed-content { order: 1; width: 100%; min-width: 0; }
+.lia-design .lia-prose .tabbed-set > input:not(:checked) + label + .tabbed-content { display: none; }
+
+/* Both Python-Markdown and Remark retain their native fragment identifiers. */
+.lia-design .lia-prose :is(.footnote,.footnotes) {
+  margin-top: var(--lia-space-section);
+  font-size: var(--lia-font-body-m);
+}
+.lia-design .lia-prose .footnote > hr { display: none; }
+.lia-design .lia-prose .footnotes > .sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.lia-design .lia-prose :is(.footnote,.footnotes) > ol { counter-reset: lia-fn; }
+.lia-design .lia-prose :is(.footnote,.footnotes) > ol > li {
+  counter-increment: lia-fn;
+  padding: .6em .85em .6em 3em;
+}
+.lia-design .lia-prose :is(.footnote,.footnotes) > ol > li::before {
+  content: counter(lia-fn);
+  position: absolute;
+  inset-inline-start: .65em;
+  text-align: center;
+  min-width: 1.8em;
+  border-radius: 1em;
+  background: var(--lia-secondary-container);
+  color: var(--lia-on-secondary-container);
+  font-variant-numeric: tabular-nums;
+}
+.lia-design .lia-prose :is(.footnote,.footnotes) > ol > li > p { margin: 0; }
+.lia-design .lia-prose :is(.footnote,.footnotes) > ol > li:target {
+  background: var(--lia-primary-container);
+}
+.lia-design .lia-prose mark {
+  background: var(--lia-sources-container);
+  color: var(--lia-sources-ink);
+  border-radius: .25em;
+  padding-inline: .15em;
+}
+.lia-design .lia-prose :is(.footnote-backref, .data-footnote-backref) {
+  display: inline-block;
+  padding-inline: .25em;
+  text-decoration: none;
+}

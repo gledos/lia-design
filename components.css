@@ -1,0 +1,237 @@
+/* All host defaults stay outside the scope. */
+.lia-design {
+  --lia-surface: light-dark(#fff, #101216);
+  --lia-card-fill: var(--lia-surface-container);
+  color: var(--lia-on-surface);
+  background: var(--lia-surface);
+}
+.lia-design :is(a, button, summary, input, [tabindex]):focus-visible {
+  outline: var(--lia-focus-ring);
+  outline-offset: 2px;
+}
+.lia-design :where(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button) {
+  --lia-fill: var(--lia-primary);
+  --lia-size: var(--lia-btn-m);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: .55em;
+  min-height: var(--lia-size);
+  padding: .4em calc(1.2 * var(--lia-unit));
+  border: 0;
+  border-radius: calc(var(--lia-size) / 2);
+  background-color: var(--lia-fill);
+  color: var(--lia-on-primary);
+  font: inherit;
+  font-size: var(--lia-font-body-m);
+  font-weight: var(--lia-weight-label);
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: border-radius var(--lia-motion-shape), background-color var(--lia-motion-fast),
+    color var(--lia-motion-fast), box-shadow var(--lia-motion-fast);
+}
+.lia-design .lia-btn[data-tone="tonal"] {
+  --lia-fill: var(--lia-tertiary-container);
+  color: var(--lia-on-tertiary-container);
+}
+.lia-design .lia-btn[data-tone="text"] {
+  --lia-size: var(--lia-btn-s);
+  --lia-fill: transparent;
+  color: var(--lia-primary);
+  padding-inline: 1em;
+}
+.lia-design .lia-icon-btn {
+  --lia-size: var(--lia-btn-s);
+  --lia-fill: var(--lia-secondary-container);
+  color: var(--lia-on-secondary-container);
+  width: var(--lia-size);
+  padding: 0;
+}
+.lia-design :is(.lia-icon-btn, .lia-btn) svg { width: var(--lia-list-icon-glyph); height: auto; }
+.lia-design .lia-chip {
+  --lia-size: var(--lia-chip-h);
+  --lia-fill: var(--lia-surface);
+  color: var(--lia-on-surface);
+  border: 1px solid var(--lia-outline-variant);
+  padding: .3em .85em;
+  border-radius: var(--lia-radius-s);
+}
+.lia-design .lia-group { display: flex; flex-wrap: wrap; gap: var(--lia-list-gap); }
+.lia-design .lia-group > button {
+  --lia-fill: var(--lia-surface-container-highest);
+  color: var(--lia-on-surface-variant);
+  border-radius: var(--lia-radius-s);
+}
+.lia-design .lia-group[data-size="small"] > button { --lia-size: var(--lia-btn-s); padding-inline: 1.15em; }
+.lia-design .lia-group > button:first-child {
+  border-start-start-radius: calc(var(--lia-size) / 2);
+  border-end-start-radius: calc(var(--lia-size) / 2);
+}
+.lia-design .lia-group > button:last-child {
+  border-start-end-radius: calc(var(--lia-size) / 2);
+  border-end-end-radius: calc(var(--lia-size) / 2);
+}
+.lia-design :is(.lia-group > button, .lia-chip):is([aria-pressed=true], [aria-expanded=true]) {
+  --lia-fill: var(--lia-primary);
+  color: var(--lia-on-primary);
+  border-radius: calc(var(--lia-size) / 2);
+}
+.lia-design :is(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row):not(:disabled):is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, currentcolor 8%, var(--lia-fill));
+}
+.lia-design .lia-btn:not([data-tone=text], :disabled):hover { box-shadow: var(--lia-elevation-1); }
+.lia-design :is(.lia-btn, .lia-icon-btn, .lia-group > button):enabled:active,
+.lia-design a.lia-btn:active { border-radius: var(--lia-radius-s); }
+.lia-design :is(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button):disabled {
+  cursor: default;
+  opacity: .45;
+}
+.lia-design :is(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row)[hidden] { display: none; }
+.lia-design .lia-search {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  padding-inline: var(--lia-unit);
+  min-height: var(--lia-btn-m);
+  background: var(--lia-search-surface);
+  color: var(--lia-on-surface-variant);
+  border-radius: calc(var(--lia-btn-m) / 2);
+}
+.lia-design .lia-search input {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+.lia-design .lia-search:focus-within { outline: var(--lia-focus-ring); }
+.lia-design .lia-search input:focus-visible { outline: none; }
+
+.lia-design .lia-list, .lia-design .lia-prose :is(.footnote, .footnotes) > ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lia-list-gap);
+  margin: 0;
+  padding: var(--lia-list-pad);
+  background: var(--lia-surface-container-low);
+  border-radius: var(--lia-radius-xl);
+  list-style: none;
+}
+.lia-design .lia-list > *, .lia-design .lia-prose :is(.footnote, .footnotes) > ol > li {
+  --lia-fill: var(--lia-surface);
+  position: relative;
+  margin: 0;
+  background-color: var(--lia-fill);
+  border-radius: var(--lia-radius-s);
+  overflow-wrap: anywhere;
+}
+.lia-design :is(.lia-list, .lia-prose .footnote > ol, .lia-prose .footnotes > ol) > :first-child {
+  border-top-left-radius: var(--lia-list-radius);
+  border-top-right-radius: var(--lia-list-radius);
+}
+.lia-design :is(.lia-list, .lia-prose .footnote > ol, .lia-prose .footnotes > ol) > :last-child {
+  border-bottom-left-radius: var(--lia-list-radius);
+  border-bottom-right-radius: var(--lia-list-radius);
+}
+.lia-design .lia-row {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  padding: var(--lia-list-pad-start);
+  color: var(--lia-on-surface);
+  text-decoration: none;
+  transition: background-color var(--lia-motion-fast);
+}
+.lia-design a.lia-row::after {
+  content: "";
+  flex: none;
+  width: .42em;
+  height: .42em;
+  margin-inline: auto .6em;
+  border: solid var(--lia-outline);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.lia-design .lia-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  isolation: isolate;
+  width: var(--lia-list-icon);
+  height: var(--lia-list-icon);
+  color: var(--lia-ink, var(--lia-other-ink));
+  font-weight: var(--lia-weight-title);
+}
+.lia-design .lia-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--lia-container, var(--lia-other-container));
+  mask: var(--lia-mask, none) center / contain no-repeat;
+  border-radius: var(--lia-round, 50%);
+}
+.lia-design [data-shape=works] {
+  --lia-container: var(--lia-works-container);
+  --lia-ink: var(--lia-works-ink);
+  --lia-mask: url("./shapes/works.svg");
+  --lia-round: 0;
+}
+.lia-design [data-shape=actors] {
+  --lia-container: var(--lia-actors-container);
+  --lia-ink: var(--lia-actors-ink);
+  --lia-round: 30%;
+}
+.lia-design [data-shape=control] {
+  --lia-container: var(--lia-control-container);
+  --lia-ink: var(--lia-control-ink);
+  --lia-mask: url("./shapes/control.svg");
+  --lia-round: 0;
+}
+.lia-design [data-shape=sources] {
+  --lia-container: var(--lia-sources-container);
+  --lia-ink: var(--lia-sources-ink);
+  --lia-mask: url("./shapes/sources.svg");
+  --lia-round: 0;
+}
+
+/* The host owns layout and content. The card owns the interactive surface. */
+.lia-design .lia-card {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--lia-card-fill);
+  color: var(--lia-on-surface);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lia-design .lia-card:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--lia-card-fill) 50%, var(--lia-primary-container));
+  border-radius: var(--lia-radius-xl);
+}
+.lia-design .lia-card:is(:active, :has(> .lia-ripple[data-pressed])) {
+  background-color: var(--lia-primary-container);
+  color: var(--lia-on-primary-container);
+}
+.lia-design .lia-card > .lia-ripple {
+  color: var(--lia-primary);
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lia-design:not([data-reduce-motion]) .lia-card {
+    transition: scale var(--lia-motion-shape), border-radius var(--lia-motion-shape),
+      background-color var(--lia-motion-fast), color var(--lia-motion-fast);
+  }
+  .lia-design:not([data-reduce-motion]) .lia-card:is(:active, :has(> .lia-ripple[data-pressed])) {
+    scale: .985;
+    border-radius: var(--lia-radius-m);
+    transition-duration: 90ms;
+    transition-timing-function: ease-out;
+  }
+}
