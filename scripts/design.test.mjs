@@ -42,3 +42,33 @@ test("静态导出内嵌图形，脚本没有框架依赖", async () => {
   assert.doesNotMatch(assets["motion.js"], /^import /m);
   assert.match(assets["loading-Apache-2.0.txt"], /Apache License/);
 });
+
+test("加载提示可延后、展开和主动隐藏，旧请求不会清除下一次加载", async t => {
+  const { beginLoading } = await import("@gledos/lia-design/motion");
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const node = () => {
+    const attrs = new Map();
+    return { attrs, setAttribute: (k,v) => attrs.set(k,v), removeAttribute: k => attrs.delete(k) };
+  };
+  const indicator = node(), region = node();
+  const first = beginLoading(indicator, { region });
+  t.mock.timers.tick(179);
+  assert.equal(indicator.hidden, true);
+  first.finish();
+  t.mock.timers.tick(850);
+  assert.equal(indicator.hidden, true);
+  const old = beginLoading(indicator, { region });
+  const controller = new AbortController();
+  const current = beginLoading(indicator, { region, signal: controller.signal });
+  t.mock.timers.tick(180);
+  old.finish();
+  assert.equal(indicator.hidden, false);
+  assert.equal(indicator.attrs.has("data-expanded"), false);
+  t.mock.timers.tick(620);
+  assert.equal(indicator.attrs.has("data-expanded"), true);
+  current.dismiss();
+  assert.equal(indicator.hidden, true);
+  assert.equal(region.attrs.get("aria-busy"), "true");
+  controller.abort();
+  assert.equal(region.attrs.has("aria-busy"), false);
+});

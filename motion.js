@@ -32,6 +32,17 @@ export function installMotion(root) {
   const options = { signal: controller.signal, passive: true };
   const win = doc.defaultView;
   const reduce = win.matchMedia("(prefers-reduced-motion: reduce)");
+  // Align opt-in loaders even when inserted at different times, including after a page swap.
+  root.addEventListener("animationstart", event => {
+    if (!["lia-turn", "lia-wave"].includes(event.animationName)) return;
+    const el = event.target;
+    if (!el.matches("[data-sync]") || el.closest(".lia-design") !== root) return;
+    for (const animation of el.getAnimations({ subtree: true })) {
+      if (["lia-turn", "lia-kick", "lia-tint", "lia-morph", "lia-wave"].includes(animation.animationName)) {
+        animation.startTime = 0;
+      }
+    }
+  }, options);
   const fading = new Set();
   let press;
   let held;
@@ -148,4 +159,41 @@ export function installMotion(root) {
   };
   installed.set(root, dispose);
   return dispose;
+}
+
+const loading = new WeakMap();
+
+/** Each operation owns its timers. Finishing an old request cannot dismiss its successor. */
+export function beginLoading(indicator, { region, signal, delay = 180, expandAfter = 800 } = {}) {
+  if (signal?.aborted) return { finish() {}, dismiss() {} };
+  loading.get(indicator)?.finish();
+  const operation = { finish, dismiss };
+  loading.set(indicator, operation);
+  region?.setAttribute("aria-busy", "true");
+  indicator.hidden = true;
+  indicator.removeAttribute("data-expanded");
+  let reveal, expand;
+  const show = () => { indicator.hidden = false; };
+  const grow = () => indicator.setAttribute("data-expanded", "");
+  if (delay > 0) reveal = setTimeout(show, delay);
+  else show();
+  if (expandAfter > 0) expand = setTimeout(grow, Math.max(delay, expandAfter));
+  else grow();
+
+  function dismiss() {
+    if (loading.get(indicator) !== operation) return;
+    clearTimeout(reveal);
+    clearTimeout(expand);
+    indicator.hidden = true;
+    indicator.removeAttribute("data-expanded");
+  }
+  function finish() {
+    if (loading.get(indicator) !== operation) return;
+    dismiss();
+    region?.removeAttribute("aria-busy");
+    signal?.removeEventListener("abort", finish);
+    loading.delete(indicator);
+  }
+  signal?.addEventListener("abort", finish, { once: true });
+  return operation;
 }

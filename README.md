@@ -72,3 +72,21 @@ import "@gledos/lia-design";
 - `.lia-chips` 中放带 aria-pressed 的 `button.lia-chip`，默认多选。组上加 data-single 可互斥切换。可选的 data-all 按钮表示不限条件。
 - `.lia-search` 内放有可访问名称的搜索输入框和可选的 data-search-clear 按钮。Escape 先清除关键词。参考[组件预览](scripts/design-preview.html)。
 - 需要全屏搜索时，将搜索框单独包一层，另提供 data-search-open 按钮和 `dialog.lia-search-view`。在对话框内放 data-search-slot 容器、data-search-back 按钮和宿主的结果列表。打开后同一个搜索框移入容器，回车或关闭后回到原位。入口内的 data-search-label 可显示当前查询。宿主决定在哪些屏宽显示入口。
+
+## 动效与等待提示
+
+位移、尺寸和圆角使用 `--lia-spatial-fast/default/slow` 三档时长（350、500、750 ms）。小控件可用 `--lia-motion-shape`，大范围移动配合 `--lia-ease-travel`。颜色和透明度使用 `--lia-effects-fast/default/slow`（150、200、300 ms）与不回弹的 `--lia-ease-effects`。例如 `transition: border-radius var(--lia-motion-shape), background-color var(--lia-motion-color)`。宿主自定义动画也要同时遵守系统和站内减少动效设置。
+
+给 .lia-loader 加 `data-variant="contained"` 可显示圆形底色。设置 `--lia-loader-step` 控制每次变形的时长，默认 650 ms。给多个加载器或波浪加 `data-sync` 可在 installMotion 安装后按当前文档时间同步。静态模式保留图形与文字。
+
+```js
+import { beginLoading } from "@gledos/lia-design/motion";
+const task = beginLoading(statusElement, { region: main, signal });
+try {
+  await loadPage(signal);
+} finally {
+  task.finish();
+}
+```
+
+提供初始隐藏且带 role=status 的元素。默认 180 ms 后显示，等待达到 800 ms 时添加 data-expanded 供宿主切换布局，可用 delay 和 expandAfter 调整。调用 dismiss() 仅隐藏提示。finish() 或中止信号会同时清除区域的 aria-busy。同一元素只由最近一次任务控制，无最短展示时间。

@@ -31,8 +31,8 @@
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  transition: border-radius var(--lia-motion-shape), background-color var(--lia-motion-fast),
-    color var(--lia-motion-fast), box-shadow var(--lia-motion-fast);
+  transition: border-radius var(--lia-motion-shape), background-color var(--lia-motion-color, var(--lia-motion-fast)),
+    color var(--lia-motion-color, var(--lia-motion-fast)), box-shadow var(--lia-motion-color, var(--lia-motion-fast));
 }
 .lia-design .lia-btn[data-tone="tonal"] {
   --lia-fill: var(--lia-tertiary-container);
@@ -133,11 +133,11 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .lia-design:not([data-reduce-motion]) :is(button, a[href]):where(.lia-btn, .lia-icon-btn, .lia-chip, .lia-group > button, .lia-row, .lia-card)::before {
-    transition: opacity var(--lia-motion-fast);
+    transition: opacity var(--lia-motion-color, var(--lia-motion-fast));
   }
   .lia-design:not([data-reduce-motion]) .lia-group[data-variant=standard] > button {
     transition: flex-grow var(--lia-motion-shape), border-radius var(--lia-motion-shape),
-      background-color var(--lia-motion-fast), color var(--lia-motion-fast);
+      background-color var(--lia-motion-color, var(--lia-motion-fast)), color var(--lia-motion-color, var(--lia-motion-fast));
   }
   .lia-design:not([data-reduce-motion]) .lia-group[data-variant=standard] > button:enabled:not([aria-disabled=true]):is(:active:not([data-lia-pending]), [data-lia-pressed]) {
     flex-grow: 1.4;
@@ -204,7 +204,7 @@
   padding: var(--lia-list-pad-start);
   color: var(--lia-on-surface);
   text-decoration: none;
-  transition: background-color var(--lia-motion-fast);
+  transition: background-color var(--lia-motion-color, var(--lia-motion-fast));
 }
 .lia-design a.lia-row::after {
   content: "";
@@ -277,7 +277,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .lia-design:not([data-reduce-motion]) .lia-card {
     transition: scale var(--lia-motion-shape), border-radius var(--lia-motion-shape),
-      background-color var(--lia-motion-fast), color var(--lia-motion-fast);
+      background-color var(--lia-motion-color, var(--lia-motion-fast)), color var(--lia-motion-color, var(--lia-motion-fast));
   }
   .lia-design:not([data-reduce-motion]) .lia-card:is(a[href], button):not(:disabled, [aria-disabled=true]):focus-visible {
     border-radius: var(--lia-radius-xl);
@@ -360,12 +360,12 @@
 .lia-design .lia-search-view [data-search-back] { flex: none; }
 @media (prefers-reduced-motion: no-preference) {
   .lia-design:not([data-reduce-motion]) .lia-chips .lia-chip::after {
-    transition: transform var(--lia-motion-shape), opacity var(--lia-motion-fast);
+    transition: transform var(--lia-motion-shape), opacity var(--lia-motion-color, var(--lia-motion-fast));
   }
   .lia-design:not([data-reduce-motion]) .lia-search {
-    transition: border-radius var(--lia-motion-shape), color var(--lia-motion-fast);
+    transition: border-radius var(--lia-motion-shape), color var(--lia-motion-color, var(--lia-motion-fast));
   }
-  .lia-design:not([data-reduce-motion]) .lia-search-view[open] { animation: lia-search-in .25s ease-out; }
+  .lia-design:not([data-reduce-motion]) .lia-search-view[open] { animation: lia-search-in var(--lia-effects-slow, 300ms) var(--lia-ease-effects, ease-out); }
 }
 @keyframes lia-search-in {
   from { opacity: 0; transform: translateY(1rem); }

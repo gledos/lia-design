@@ -101,3 +101,25 @@ test("标签可多选，中文组词不提前过滤，清空搜索后保留选�
   assert.equal(await page.locator("#tags [aria-pressed=true]").count(), 0);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+
+test("后来加入的加载器与已有形状同步，减少动效时全部静止", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  await page.waitForFunction(() => document.getAnimations().some(a => a.animationName === "lia-morph"));
+  await page.evaluate(() => {
+    const loader = document.querySelector(".lia-loader");
+    loader.after(loader.cloneNode());
+  });
+  await page.waitForFunction(() => {
+    const animations = document.getAnimations().filter(a => a.animationName === "lia-morph");
+    return animations.length === 3 && animations.every(a => a.startTime === 0);
+  });
+  await page.click("#reduce");
+  assert.equal(await page.evaluate(() => document.querySelector("figure").getAnimations({ subtree: true }).length), 0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.click("#reduce");
+  assert.equal(await page.evaluate(() => document.querySelector("figure").getAnimations({ subtree: true }).length), 0);
+});
