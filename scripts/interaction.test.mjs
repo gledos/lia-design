@@ -123,3 +123,49 @@ test("后来加入的加载器与已有形状同步，减少动效时全部静�
   await page.click("#reduce");
   assert.equal(await page.evaluate(() => document.querySelector("figure").getAnimations({ subtree: true }).length), 0);
 });
+
+test("菜单、排序、对话框和表单控件可用键盘操作", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 320, height: 760 } });
+  page.setDefaultTimeout(3000);
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(new URL("../dist/index.html", import.meta.url).href);
+  const menu = page.locator("[data-menu]");
+  await menu.focus();
+  await page.keyboard.press("ArrowDown");
+  await page.waitForSelector(".lia-menu button:focus");
+  assert.equal(await page.locator(":focus").textContent(), "收藏");
+  await page.keyboard.press("ArrowUp");
+  assert.equal(await page.locator(":focus").textContent(), "取消收藏");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator("#feedback").textContent(), "已取消收藏");
+  assert.equal(await menu.getAttribute("aria-expanded"), "false");
+  await menu.click();
+  await menu.click();
+  assert(await page.locator(".lia-menu").isHidden());
+  const sort = page.locator(".lia-sort");
+  await sort.hover();
+  await page.waitForSelector(".lia-tooltip:visible");
+  await page.keyboard.press("Escape");
+  assert(await page.locator(".lia-tooltip").isHidden());
+  await sort.click();
+  assert.equal(await sort.getAttribute("value"), "asc");
+  await page.click("[data-dialog]");
+  const slider = page.getByRole("slider");
+  await slider.press("End");
+  assert.equal(await page.locator("#volume-value").textContent(), "100");
+  assert.equal(await page.locator(".lia-slider").evaluate(el => el.style.getPropertyValue("--lia-progress")), "100%");
+  for (const role of ["switch", "checkbox"]) {
+    const input = page.getByRole(role);
+    const before = await input.isChecked();
+    await input.press("Space");
+    assert.equal(await input.isChecked(), !before);
+  }
+  await page.locator("#demo-dialog").getByRole("radio").first().press("ArrowRight");
+  assert(await page.locator("#demo-dialog").getByRole("radio").last().isChecked());
+  await page.keyboard.press("Escape");
+  assert(await page.locator("[data-dialog]").evaluate(el => el === document.activeElement));
+  assert.deepEqual(errors, []);
+});

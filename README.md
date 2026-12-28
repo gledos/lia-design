@@ -9,7 +9,7 @@
 - 浏览器交互测试使用 Playwright。运行 `npx playwright install chromium` 后执行 `npm run test:browser`，也可设置 `CHROMIUM_PATH` 指向已有 Chromium。
 - 直接用浏览器打开 `dist/index.html`，试用配色、交互卡片、按钮组、筛选和脚注。单独更新预览可运行 `npm run preview`。
 - `scripts/fixtures.json` 保存博客 Python-Markdown 与 Remark 的示例输出。预览不需要安装 Python，也不会读取另一份仓库。
-- `dist/lia-design/` 可整体复制到静态站，包含内嵌图形的 CSS、动效模块、筛选模块和加载器许可。
+- `dist/lia-design/` 可整体复制到静态站，包含内嵌图形的 CSS、动效、筛选、基础控件模块和加载器许可。
 - `npm pack` 生成本地安装包。也可以在应用里安装固定提交的 GitHub 源码归档。本项目没有发布到 npm 注册表。
 
 见 [双站维护说明](docs/design-sharing.md) 和 [M3E 源码调研与交互计划](docs/m3e.md)。
@@ -90,3 +90,19 @@ try {
 ```
 
 提供初始隐藏且带 role=status 的元素。默认 180 ms 后显示，等待达到 800 ms 时添加 data-expanded 供宿主切换布局，可用 delay 和 expandAfter 调整。调用 dismiss() 仅隐藏提示。finish() 或中止信号会同时清除区域的 aria-busy。同一元素只由最近一次任务控制，无最短展示时间。
+
+## 基础控件
+
+引入总样式后，从 `@gledos/lia-design/controls` 导入 `installControls`、`syncSlider`、`showSnackbar`。在控件挂载后执行 `const dispose = installControls(root)`，替换容器前调用 `dispose()`。静态站可以直接使用 controls.js。完整标记见[预览源文件](scripts/design-preview.html)。
+
+| 控件 | 接入方式 |
+| --- | --- |
+| 对话框 | 触发按钮的 data-dialog 指向 dialog.lia-dialog 的 ID。提供 aria-labelledby 和 method=dialog 的关闭表单。 |
+| 菜单 | 触发按钮带 data-menu、aria-haspopup=menu 和 aria-expanded=false。菜单使用 popover、role=menu，操作按钮带 role=menuitem 和 tabindex=-1。支持上下方向键、Home、End 和 Escape。 |
+| 滑块 | 在 .lia-slider 内依次放置装饰用 span.lia-wave 和原生范围输入框。在容器上加 data-wave 启用波浪。用脚本改值后调用 syncSlider(input)。 |
+| 开关、单选、复选 | 使用带 label 的原生 input，分别加 .lia-switch、.lia-radio、.lia-checkbox。开关用 type=checkbox 和 role=switch。 |
+| 排序 | button.lia-btn.lia-sort 的 value 在 asc 和 desc 间切换，监听 change 执行排序并更新按钮文案。 |
+| 提示 | data-tooltip 和 aria-describedby 指向带 role=tooltip、popover=manual 的 .lia-tooltip。按钮仍需独立的可访问名称。 |
+| 短消息 | 对空的 .lia-snackbar[role=status] 调用 showSnackbar(element, text, duration)，默认 3500 ms。 |
+
+菜单和提示使用浏览器原生 Popover API。控件模块不保存偏好，也不会引入运行时依赖。

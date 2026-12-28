@@ -1,6 +1,6 @@
 {
   "name": "@gledos/lia-design",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,7 +10,9 @@
     "./prose.css": "./prose.css",
     "./motion.css": "./motion.css",
     "./motion": "./motion.js",
-    "./filters": "./filters.js"
+    "./filters": "./filters.js",
+    "./controls": "./controls.js",
+    "./controls.css": "./controls.css"
   },
   "repository": {
     "type": "git",
@@ -33,6 +35,8 @@
     "shapes",
     "loading-Apache-2.0.txt",
     "filters.js",
-    "filters.d.ts"
+    "filters.d.ts",
+    "controls.js",
+    "controls.d.ts"
   ]
 }

@@ -67,6 +67,29 @@ small { display:block; color:var(--lia-on-surface-variant); }
 <button class="lia-btn" data-tone="text" id="reset">清除筛选</button><small role="status" id="count"></small></div></div>
 <h2 id="preview">提示与选项卡</h2><div class="lia-prose" id="tabs"><!-- extra --></div>
 </section></div>
+<section><h2>基础控件</h2>
+<div class="tools">
+<button class="lia-btn" data-dialog="demo-dialog">打开对话框</button>
+<button class="lia-btn" data-tone="tonal" data-menu="demo-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="demo-menu">操作 ▾</button>
+<div class="lia-menu" id="demo-menu" role="menu" aria-label="操作" popover>
+<button role="menuitem" tabindex="-1">收藏</button><button role="menuitem" tabindex="-1">取消收藏</button>
+</div>
+<button class="lia-btn lia-sort" value="desc" data-tooltip="sort-tip" aria-describedby="sort-tip">最新优先</button>
+<span id="sort-tip" class="lia-tooltip" role="tooltip" popover="manual">切换排序方向</span>
+</div>
+<dialog id="demo-dialog" class="lia-dialog" aria-labelledby="demo-title">
+<form method="dialog">
+<h2 id="demo-title">控件示例</h2>
+<label>音量 <output id="volume-value">50</output>
+<span class="lia-slider" data-wave><span class="lia-wave" aria-hidden="true"></span><input type="range" aria-label="音量" value="50"></span></label>
+<div class="tools"><label><input type="checkbox" class="lia-switch" role="switch" checked> 自动播放</label>
+<label><input type="checkbox" class="lia-checkbox"> 循环</label></div>
+<p><label><input class="lia-radio" type="radio" name="quality" checked> 标准</label>
+<label><input class="lia-radio" type="radio" name="quality"> 高清</label></p>
+<button class="lia-btn">完成</button>
+</form></dialog>
+<div class="lia-snackbar" id="feedback" role="status"></div>
+</section>
 <section id="notes"><div class="bar"><h2>脚注与段落</h2><div class="lia-group" role="group" aria-label="渲染器" data-size="small" id="renderer"><button aria-pressed="true">Python-Markdown</button><button aria-pressed="false">Remark</button></div></div>
 <div class="lia-prose" id="rendered"></div></section>
 <template id="python"><!-- python --></template><template id="remark"><!-- remark --></template>
@@ -74,9 +97,18 @@ small { display:block; color:var(--lia-on-surface-variant); }
 <script type="module">
 <!-- motion -->
 <!-- filters -->
+<!-- controls -->
 const get = id => document.getElementById(id);
 const pressed = (el, value) => el.setAttribute("aria-pressed", String(value));
 installMotion(document.body);
+installControls(document.body);
+document.querySelector(".lia-sort").onchange = e => {
+  e.target.textContent = e.target.value === "asc" ? "最早优先" : "最新优先";
+};
+get("demo-menu").onclick = e => {
+  if (e.target.matches("button")) showSnackbar(get("feedback"), "已" + e.target.textContent);
+};
+document.querySelector(".lia-slider input").oninput = e => get("volume-value").value = e.target.value;
 function choose(id, update) {
   const buttons = [...get(id).children];
   buttons.forEach((button, i) => button.onclick = () => {

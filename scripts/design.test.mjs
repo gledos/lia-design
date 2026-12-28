@@ -9,7 +9,7 @@ const read = url => readFile(new URL(url, entry), "utf8");
 
 test("组件不依赖宿主主题，局部变量、图标和样式入口完整", async () => {
   const parts = [...(await read("index.css")).matchAll(/@import "(.+?)";/g)].map(m => m[1]);
-  assert.deepEqual(parts, ["./tokens.css", "./components.css", "./prose.css", "./motion.css"]);
+  assert.deepEqual(parts, ["./tokens.css", "./components.css", "./prose.css", "./motion.css", "./controls.css"]);
   const css = (await Promise.all(parts.map(read))).join("\n");
   assert.doesNotMatch(css, /--(?:gg|md)-|\.md-typeset|data-md-color/);
   const root = postcss.parse(css);

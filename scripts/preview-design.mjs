@@ -6,7 +6,7 @@ const template = await read("./design-preview.html");
 const slots = {
   ...JSON.parse(await read("./fixtures.json")),
   css: assets["lia-design.css"],
-  motion: assets["motion.js"], filters: assets["filters.js"]
+  motion: assets["motion.js"], filters: assets["filters.js"], controls: assets["controls.js"]
 };
 const output = template.replace(/<!-- (\w+) -->/g, (_, key) => {
   if (!Object.hasOwn(slots, key)) throw new Error("未知预览占位符 " + key);
